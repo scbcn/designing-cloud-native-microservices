@@ -1,16 +1,91 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Architecture kata on AWS</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Café architecture kata</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
 <link rel="stylesheet" href="style.css">
+<style>
+.reveal .slides section.stack,.reveal .slides section.community{padding:0}
+.community img{display:block;width:100%;height:auto}
+.reveal h1{font-size:2.6em}
+.reveal nav a{display:block;padding:7px 0;border-top:1px solid #c9c4b8;font-size:30px;text-decoration:none;color:#075e54}
+.reveal nav a:hover,.reveal nav a:focus{text-decoration:underline}
+.reveal nav strong{display:inline-block;width:110px;color:#96401b;font-variant-numeric:tabular-nums}
+.hint{font-size:24px;color:#075e54}
+.reveal nav a{font-size:27px;padding:4px 0}
+.reveal .mermaid{height:390px;display:grid;place-items:center}
+.reveal .mermaid svg{width:100%!important;height:100%!important;max-width:100%!important;max-height:390px}
+.reveal .mermaid pre{font:18px monospace;white-space:pre-wrap}
+.diagram h2{font-size:1.35em}
+.diagram p{font-size:27px}
+</style>
 <div class="reveal"><div class="slides">
-<section><small>00:00 · 10 min · Architecture kata</small><h2>Who owns the order?</h2><p>Take a rule from your board. Starting here? Two Americanos go to table 7. Both must be ready before delivery.</p><div>Draw the counter, barista and waiter. Mark the moment each learns the order is ready.</div></section>
-<section><small>00:10 · 15 min · Constraints</small><h2>The lunch rush</h2><p>Assume 60 orders per minute. The till retries after a timeout. The barista can lose connectivity for 30 seconds.</p><div>Agree on what can wait, what must survive and what must never happen twice.</div></section>
-<section><small>00:25 · 20 min · Sketch twice</small><h2>Where would you draw the line?</h2><p>Sketch a modular application and a version with separate ordering and preparation services. Mark data ownership, synchronous calls and messages.</p><div>Trace one order across both. Which decision is easier to reverse?</div></section>
-<section><small>00:45 · 15 min · Stress test</small><h2>A ticket arrives twice</h2><p>Play the same order twice, then deliver a late cancellation. Label the identifier, duplicate check and recovery step.</p><div>Record your choice, an alternative, the cost and a reason to revisit it.</div></section>
-<section><small>01:00 · 15 min · Java 25 + Spring Boot</small><h2>Run one slice</h2><p>Follow the build instructions in the repository. Quote two Americanos at €2.50 each. Try zero cups. Locate the rule that rejects the request.</p><div>This slice calculates a price. Draw where persistence and deduplication would belong in your design.</div></section>
-<section><small>01:15 · 20 min · Terraform</small><h2>Review before applying</h2><p>One operator per team. Verify your sandbox account and region. Inspect the plan for one IAM role and one private Lambda. Apply only the reviewed plan.</p><div><a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series#sandbox">Open the sandbox instructions</a></div></section>
-<section><small>01:35 · 10 min · Exercise the boundary</small><h2>Invoke twice</h2><p>Use the AWS CLI to send the number 2 twice. Compare both responses to the local result. Does an identical price prove only one order was created?</p><div>Without a sandbox, use the local handler twice and review the Terraform resources.</div></section>
-<section><small>01:45 · 10 min · Clean up</small><h2>Leave the sandbox empty</h2><p>Run terraform destroy from the same directory with the same team and account. Check terraform state list. Resolve leftovers before leaving.</p><div>Compare the deployment to your sketch. Which responsibilities are still missing?</div></section>
-<section><small>01:55 · 5 min · Share</small><h2>Defend one trade-off</h2><p>Each team shares a boundary, a failure case and a measurable reason to change the design. Keep the decision record with your diagram.</p><div><a href="index.html">Workshop menu</a></div></section>
+<section>
+<section><small>Software Crafters Barcelona</small><h1>Architecture kata</h1><p>Two Americanos for table 7</p><p class="hint">↓ Meet the community &nbsp; · &nbsp; → Agenda &nbsp; · &nbsp; Space Follow every slide</p></section>
+<section class="community" data-background-color="#fff"><img src="community/3.png" alt="Software Crafters Barcelona"></section>
+<section class="community" data-background-color="#fff"><img src="community/4.png" alt="Code of Conduct. Be excellent to each other. softwarecrafters.barcelona/coc.html"></section>
+<section class="community" data-background-color="#fff"><img src="community/5.png" alt="A volunteer community for developers of all experience levels. Founded in 2013, with over 3,000 members."></section>
+<section class="community" data-background-color="#fff"><img src="community/6.png" alt="Annual event, open spaces, coding dojos, architecture katas, talks, workshops and fishbowls."></section>
+<section class="community" data-background-color="#fff"><img src="community/9.png" alt="Follow Software Crafters Barcelona on Meetup, X, Bluesky, LinkedIn and YouTube."></section>
+<section class="community" data-background-color="#fff"><img src="community/10.png" alt="Prefer not to be photographed? Let us know!"></section>
+</section>
+<section id="agenda"><small>Two hours · Elapsed time</small><h2>Today’s agenda</h2><nav aria-label="Agenda"><a href="#/0/1"><strong>00:00</strong>Welcome to Software Crafters Barcelona</a>
+<a href="#/2"><strong>00:08</strong>Meet the café team and choose your scope</a>
+<a href="#/3"><strong>00:15</strong>Identify functional requirements</a>
+<a href="#/4"><strong>00:27</strong>Identify non-functional requirements</a>
+<a href="#/5"><strong>00:39</strong>Find key components</a>
+<a href="#/6"><strong>00:50</strong>Draw and compare architecture diagrams</a>
+<a href="#/7"><strong>01:15</strong>Run the quote, deploy with Terraform and clean up</a>
+<a href="#/8"><strong>01:50</strong>Read the repository through three C4 diagrams</a></nav></section>
+<section>
+<section><small>00:08 · 7 min</small><h2>Two Americanos for table 7</h2><p>A customer orders two drinks at the counter. The barista makes the first while the second is still brewing. The waiter needs to know when to deliver them.</p><div>For this exercise, the café promises to deliver both together. How will staff know which drinks belong to the same order?</div></section>
+<section><small>The challenge</small><h2>Help staff keep that promise</h2><p>Design the journey from quoting the price to handing over both cups. One Americano costs €2.50. The counter accepts one to ten per order.</p><div>Form teams of 4–6. Choose a sketcher and a storyteller. Keep payment out of scope. You need only this story, paper and markers.</div></section>
+</section>
+<section>
+<section><small>00:15 · 12 min</small><h2>What must the system do?</h2><p>A <b>functional requirement</b> describes an action the system must perform or a result someone must receive.</p><div>Write three examples as “When someone does …, the system must …”. Include one request that should be refused.</div></section>
+<section><small>Compare after writing</small><h2>Can you test each statement?</h2><p>When staff ask for two Americanos, show €5.00. When they ask for zero, reject the request.</p><div>When the first cup is ready, keep the order waiting. What should the waiter see after the second cup is ready?</div></section>
+</section>
+<section>
+<section><small>00:27 · 12 min</small><h2>How well must it work?</h2><p>A <b>non-functional requirement</b> sets a quality target or constraint on a behaviour. Speed and reliability are examples.</p><div>“Show the price” describes the function. “Show it within two seconds for 95 of 100 requests” adds a measurable speed target.</div></section>
+<section><small>Practice assumptions · Choose your own targets</small><h2>Would it survive lunch?</h2><p>Imagine 60 orders per minute and a 30-second connection loss. How long can the counter wait? How many confirmed tickets can staff afford to lose?</p><div>Choose two quality targets. For each, write the conditions, a pass mark and how you would check it. These are exercise assumptions.</div></section>
+</section>
+<section>
+<section><small>00:39 · 11 min</small><h2>Which parts do the work?</h2><p>A <b>component</b> is a part of the software with a clear job. Start by grouping behaviours that use the same information.</p><div>Who calculates a price? Who knows how many drinks were ordered? Who decides the waiter can leave? Give each job a home.</div></section>
+<section><small>Team check</small><h2>Give every box a job</h2><p>For each component, name its responsibility, the information it needs and the result it gives back.</p><div>If two boxes have the same job, discuss merging them. A box can be part of a single program.</div></section>
+</section>
+<section>
+<section><small>00:50 · 15 min</small><h2>Draw one architecture diagram</h2><p>Place the counter staff, barista and waiter around the edge. Draw a boundary around your software. Put your components inside.</p><div>Connect them with arrows labelled with actions or information. Trace table 7 from the price request to the second cup.</div></section>
+<section><small>01:05 · 10 min</small><h2>Swap sketches</h2><p>Ask another team to follow your arrows. Can they tell why the waiter waited? Where does your drawing support a quality target?</p><div>Each team shares one decision, its cost and one assumption that could change it.</div></section>
+</section>
+<section>
+<section><small>01:15 · 10 min · Local exercise</small><h2>What actually runs?</h2><p>The workshop code covers the price quote. It accepts a quantity and returns a total. It never saves an order or tells a waiter to leave.</p><div>Follow the <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series#local-exercise">local exercise</a>. Run <code>./package.sh</code>, then try 2 and 0. Expect €5.00 and a rejection.</div></section>
+<section><small>01:25 · 10 min · AWS sandbox</small><h2>Review the Terraform plan</h2><p>Terraform describes the AWS resources to create. Choose one operator per team. Check the sandbox account, region and team name. AWS charges may apply.</p><div>Follow the <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series#sandbox">sandbox instructions</a>. Expect one execution role and one private Lambda function. Apply only the reviewed plan. Without a sandbox, use the local exercise.</div></section>
+<section><small>01:35 · 5 min · Try the same input twice</small><h2>What did we prove?</h2><p>Invoke the function twice with the number 2. Compare each result with the local quote.</p><div>A repeated price tells us the calculation agrees. Does it tell us whether two drinks were prepared?</div></section>
+<section><small>01:40 · 10 min · Cleanup</small><h2>Leave the sandbox empty</h2><p>Use the same account, directory and team. Run <code>terraform destroy</code>, review the plan and confirm the expected removals.</p><div>Check <code>terraform state list</code> is empty. Resolve leftovers before leaving. <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series#sandbox">Cleanup instructions</a></div></section>
+</section>
+<section>
+<section><small>01:50 · 10 min · C4</small><h2>Three views of one quote</h2><p>C4 is a way to draw software at different scales. Start with the people who use it, then show what runs, then look inside the application.</p><div>Compare your sketch with the <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series">repository</a>. Which parts of the café story did your team cover beyond pricing?</div></section>
+<section class="diagram"><small>C4 · 1 of 3</small><h2>Context · Who uses it?</h2><div class="mermaid"><pre>C4Context
+Person(team, "Workshop participant", "Uses the AWS CLI")
+System(cafe, "Café quote", "Prices Americanos")
+Rel(team, cafe, "Requests quote")</pre></div><p>The participant sends a quantity through the AWS command line and receives a total. The waiter and barista appear only in the design exercise.</p></section>
+<section class="diagram"><small>C4 · 2 of 3</small><h2>Containers · What runs?</h2><div class="mermaid"><pre>C4Container
+Person(team, "Workshop participant", "Uses the AWS CLI")
+Container(fn, "Quote function", "AWS Lambda", "Java 25 and Spring Boot")
+Rel(team, fn, "Invokes", "AWS CLI")</pre></div><p>A C4 container is a running application or data store. Terraform defines one function and its execution role. There is no database.</p></section>
+<section class="diagram"><small>C4 · 3 of 3</small><h2>Components · Who calculates the total?</h2><div class="mermaid"><pre>C4Component
+Container_Boundary(fn, "Quote function") {
+Component(handler, "Cafe.Handler", "Java", "Receives quantity")
+Component(quote, "Cafe.quote", "Spring bean", "Checks 1 to 10 cups")
+Component(order, "Order", "orders-domain", "Totals the items")
+}
+Rel(handler, quote, "Calls")
+Rel(quote, order, "Calls Order")</pre></div><p>The handler calls the quote function. It builds an item at €2.50 per cup and asks the order for its total. All three parts run together.</p></section>
+<section><small>Finish at 02:00</small><h2>Where does your design go further?</h2><p>Point to the last step the code supports. Which requirement would you tackle next, and why?</p><div><a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series/terraform">Terraform</a> · <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series/sources/coffeeshop">Java modules</a> · <a href="index.html">Workshop menu</a></div></section>
+</section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
-<script>Reveal.initialize({hash:true,slideNumber:true,transition:'fade',width:1100,height:700})</script></html>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js-mermaid-plugin@11.12.3/plugin/mermaid/mermaid.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:'h.v',transition:'fade',width:1100,height:700,
+  plugins:window.RevealMermaid ? [RevealMermaid] : [],
+  mermaid:{theme:'default',c4:{c4ShapeMargin:80,width:200,diagramMarginX:15,diagramMarginY:25}}
+})
+</script></html>
