@@ -15,6 +15,7 @@
 .reveal .mermaid pre{font:18px monospace;white-space:pre-wrap}
 .diagram h2{font-size:1.35em}
 .diagram p{font-size:27px}
+.reveal .terminal{background:#183c34;color:#fff8e9;font:26px/1.65 monospace;padding:22px;border-radius:12px;white-space:pre-wrap}
 </style>
 <div class="reveal"><div class="slides">
 <section>
@@ -32,7 +33,7 @@
 <a href="#/4"><strong>00:27</strong>Identify non-functional requirements</a>
 <a href="#/5"><strong>00:39</strong>Find key components</a>
 <a href="#/6"><strong>00:50</strong>Draw and compare architecture diagrams</a>
-<a href="#/7"><strong>01:15</strong>Run an order, deploy with Terraform and clean up</a>
+<a href="#/7"><strong>01:15</strong>Deploy with Floci, test a ticket and clean up</a>
 <a href="#/8"><strong>01:50</strong>Read the repository through three C4 diagrams</a></nav></section>
 <section>
 <section><small>00:08 · 7 min</small><h2>Two Americanos for table 7</h2><p>A customer orders two drinks at the counter. The barista makes the first while the second is still brewing. The waiter needs to know when to deliver them.</p><div>For this exercise, the café promises to deliver both together. How will staff know which drinks belong to the same order?</div></section>
@@ -55,17 +56,25 @@
 <section><small>01:05 · 10 min</small><h2>Swap sketches</h2><p>Ask another team to follow your arrows. Can they tell why the waiter waited? Where does your drawing support a quality target?</p><div>Each team shares one decision, its cost and one assumption that could change it.</div></section>
 </section>
 <section>
-<section><small>01:15 · 10 min · Local exercise</small><h2>What actually runs?</h2><p>The counter checks stock, prices both drinks and issues one ticket. Can the waiter take a single cup?</p><div>Follow the <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series#local-exercise">local exercise</a>. Start Spring Boot and run <code>python3 exercise.py</code>. Find the rejected delivery and the €5.00 total.</div></section>
-<section><small>01:25 · 10 min · AWS sandbox</small><h2>Review the Terraform plan</h2><p>Terraform describes the AWS resources to create. Choose one operator per team. Check the sandbox account, region and team name. AWS charges may apply.</p><div>Follow the <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series#sandbox">sandbox instructions</a>. Check the API, Lambdas, stock and order table, event routing and permissions. Apply only the reviewed plan. Local teams can trace the same ticket.</div></section>
-<section><small>01:35 · 5 min · Try the same input twice</small><h2>What did we prove?</h2><p>Run the sandbox exercise. It submits one ticket twice. Check the stock count and follow the ticket from preparation to delivery.</p><div>What stops a retry from consuming extra stock? Which response proves the waiter had to wait?</div></section>
-<section><small>01:40 · 10 min · Cleanup</small><h2>Leave the sandbox empty</h2><p>Use the same account, directory and team. Run <code>terraform destroy</code>, review the plan and confirm the expected removals.</p><div>Check <code>terraform state list</code> is empty. Resolve leftovers before leaving. <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series#sandbox">Cleanup instructions</a></div></section>
+<section><small>01:15 · 5 min · Infrastructure deployment</small><h2>Run a café on your laptop</h2><p>Floci emulates AWS services in Docker. Terraform reads the infrastructure files and creates a local copy for your team.</p><div>Use one prepared machine per team. Open the <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series#floci-workshop">setup guide</a> and work from the repository root. No AWS account required.</div></section>
+<section><small>01:20 · 5 min · Start Floci</small><h2>Is the emulator ready?</h2><p>Docker starts the emulator. The health check should report UP.</p><pre class="terminal">docker compose -f local/compose.yaml up -d
+curl -fsS http://127.0.0.1:4566/_floci/health</pre></section>
+<section><small>01:25 · 5 min · Inspect the plan</small><h2>What will Terraform create?</h2><p>Use the local wrapper for every command. Find the counter Lambda, DynamoDB table and EventBridge Pipe in the plan.</p><pre class="terminal">local/floci.sh init
+local/floci.sh validate
+local/floci.sh plan</pre></section>
+<section><small>01:30 · 5 min · Deploy</small><h2>Build the local infrastructure</h2><p>Review the plan again before typing yes. Stop if Terraform proposes unexpected changes.</p><pre class="terminal">local/floci.sh apply
+local/floci.sh output</pre></section>
+<section><small>01:35 · 5 min · Trace a ticket</small><h2>Can the waiter leave yet?</h2><p>The test calls the counter Lambda twice with one ticket ID. It checks stock, waits for preparation and tries delivery after each cup.</p><pre class="terminal">python3 local/lambda_test.py &amp;&amp; echo 'Delivered'</pre></section>
+<section><small>01:40 · 10 min · Clean up</small><h2>Leave the counter clear</h2><p>Even if the test failed, review and confirm the local destroy plan. Check the state list is empty before stopping Docker.</p><pre class="terminal">local/floci.sh destroy
+terraform -chdir=local/.stack state list
+docker compose -f local/compose.yaml down -v</pre></section>
 </section>
 <section>
 <section><small>01:50 · 10 min · C4</small><h2>Three views of one order</h2><p>C4 is a way to draw software at different scales. Start with the people who use it, then show what runs, then look inside the application.</p><div>Compare your sketch with the <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series">repository</a>. Which component in your sketch decides when an order is ready?</div></section>
 <section class="diagram"><small>C4 · 1 of 3</small><h2>Context · Who uses it?</h2><div class="mermaid"><pre>C4Context
 Person(team, "Workshop team", "Plays the café roles")
 System(cafe, "Café service", "Tracks stock and orders")
-Rel(team, cafe, "Runs a ticket")</pre></div><p>The exercise client plays the counter, barista and waiter. It discovers the API in Parameter Store and signs requests with AWS credentials.</p></section>
+Rel(team, cafe, "Runs a ticket")</pre></div><p>The local test plays all three roles and invokes the counter Lambda directly. The AWS client also uses Parameter Store and API Gateway.</p></section>
 <section class="diagram"><small>C4 · 2 of 3</small><h2>Containers · How does work start?</h2><div class="mermaid"><pre>C4Container
 Container(api, "Counter", "Lambda", "API Gateway entry")
 ContainerDb(db, "Tickets and stock", "DynamoDB")
