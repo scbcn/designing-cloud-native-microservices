@@ -15,8 +15,12 @@ class DynamoTest {
     @Test
     @EnabledIfEnvironmentVariable(named = "TEST_DYNAMO_LOCAL", matches = "true")
     void conditionalPersistenceAndReplayedEvents() {
+        verify(URI.create("http://127.0.0.1:8000"));
+    }
+
+    static void verify(URI endpoint) {
         try (var db = DynamoDbClient.builder().region(Region.EU_WEST_1)
-                .endpointOverride(URI.create("http://127.0.0.1:8000"))
+                .endpointOverride(endpoint)
                 .credentialsProvider(StaticCredentialsProvider.create(AwsBasicCredentials.create("local", "local")))
                 .build()) {
             String name = "test-" + UUID.randomUUID();
