@@ -11,6 +11,30 @@ class MenuTest {
         check(store, new Orders(store, new Cafe().quote()));
     }
 
+    @Test
+    void lastPortionHasOnlyOneWinner() throws Exception {
+        var store = new MemoryStore();
+        store.setStock(0, 1);
+        var orders = new Orders(store, new Cafe().quote());
+        try (var pool = java.util.concurrent.Executors.newVirtualThreadPerTaskExecutor()) {
+            var start = new java.util.concurrent.CyclicBarrier(2);
+            var results = new java.util.ArrayList<java.util.concurrent.Future<Integer>>();
+            for (String id : java.util.List.of("one", "two")) {
+                results.add(pool.submit(() -> {
+                    start.await();
+                    try {
+                        orders.place(id, 7, 1);
+                        return 1;
+                    } catch (IllegalStateException unavailable) {
+                        return 0;
+                    }
+                }));
+            }
+            assertEquals(1, results.getFirst().get() + results.getLast().get());
+            assertEquals(0, store.stock());
+        }
+    }
+
     static void check(Store store, Orders orders) {
         var drink = new Drink(Drink.Product.LATTE, Drink.Size.LARGE, Drink.Milk.OAT, true);
         store.setStock(0, 3);
