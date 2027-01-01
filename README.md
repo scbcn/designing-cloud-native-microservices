@@ -21,9 +21,19 @@ No laptop or AWS account required. Avoid showing the code before teams compare t
 
 ## 2 · Architecture kata
 
-Suggested duration 120 minutes. Allow 60 minutes for two sketches and failure analysis, 45 for the exercise and 15 for cleanup and discussion. Use the first session's board or start with the rule that both cups must be ready before delivery.
+[Open the kata](https://softwarecrafters.barcelona/designing-cloud-native-microservices/kata.html). No prior session required. A customer orders two Americanos for table 7. The waiter must deliver both together. Teams design the journey from quote to delivery. The runnable example covers pricing only.
 
-Sketch ordering, preparation and stock ownership. Compare your boundaries with orders-domain, coffee-domain and inventory-domain under sources/coffeeshop. Record a choice, an alternative, the cost of a duplicate ticket and a trigger for changing the design.
+| Minutes | Activity |
+| --- | --- |
+| 0–15 | Welcome, café challenge and teams |
+| 15–27 | Write testable functional requirements |
+| 27–39 | Choose measurable non-functional requirements |
+| 39–50 | Group responsibilities into components |
+| 50–75 | Draw one diagram and swap sketches |
+| 75–110 | Run locally, deploy in a sandbox, invoke and clean up |
+| 110–120 | Compare the sketches with the repository’s C4 context, container and component diagrams |
+
+Use Space for every slide, left/right for chapters and up/down for details. The six community slides are shared with EventStorming. The final chapter uses the Reveal.js Mermaid plugin to render C4 from the diagram text in [kata.html](slides/kata.html).
 
 ### Local exercise
 
