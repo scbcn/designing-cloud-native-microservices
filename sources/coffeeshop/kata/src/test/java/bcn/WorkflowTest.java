@@ -31,6 +31,8 @@ class WorkflowTest {
 
     @Test
     void insertionEventStartsPreparationExactlyOnce() {
+        var store = new MemoryStore(false);
+        var orders = new Orders(store, new Cafe().quote());
         store.setStock(0, 2);
         var ticket = new Ticket("ticket", 7, 2, new java.math.BigDecimal("5.00"), Ticket.Stage.PLACED, 0);
         store.insert(ticket);

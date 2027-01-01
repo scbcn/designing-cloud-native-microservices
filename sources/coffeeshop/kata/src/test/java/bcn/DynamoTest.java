@@ -31,6 +31,7 @@ class DynamoTest {
             try {
                 var store = new DynamoStore(db, name);
                 var orders = new Orders(store, new Cafe().quote());
+                MenuTest.check(store, orders);
                 store.setStock(0, 3);
                 var ticket = orders.place("abc", 7, 2);
                 assertEquals(Ticket.Stage.PLACED, ticket.stage());

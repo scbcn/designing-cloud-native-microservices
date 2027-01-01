@@ -3,7 +3,10 @@ package bcn;
 import java.math.BigDecimal;
 import solid.humank.coffeeshop.coffee.policies.CoffeeMakePolicy;
 
-public record Ticket(String id, int table, int quantity, BigDecimal total, Stage stage, @com.fasterxml.jackson.annotation.JsonIgnore int cups) {
+public record Ticket(String id, int table, int quantity, BigDecimal total, Stage stage, @com.fasterxml.jackson.annotation.JsonIgnore int cups, Drink drink) {
+    Ticket(String id, int table, int quantity, BigDecimal total, Stage stage, int cups) {
+        this(id, table, quantity, total, stage, cups, Drink.DEFAULT);
+    }
     public enum Stage { PLACED, PREPARING, READY, DELIVERED }
 
     Ticket start() {
@@ -24,7 +27,7 @@ public record Ticket(String id, int table, int quantity, BigDecimal total, Stage
     }
 
     private Ticket with(Stage next, int mask) {
-        return new Ticket(id, table, quantity, total, next, mask);
+        return new Ticket(id, table, quantity, total, next, mask, drink);
     }
 
     public int getReadyCount() {

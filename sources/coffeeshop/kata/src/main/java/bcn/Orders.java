@@ -23,17 +23,22 @@ final class Orders {
     }
 
     Ticket place(String id, int table, int quantity) {
-        if (table < 1 || table > 999) throw new IllegalArgumentException("Invalid table");
+        return place(id, table, quantity, Drink.DEFAULT);
+    }
+
+    Ticket place(String id, int table, int quantity, Drink drink) {
+        if (drink.takeaway() ? table != 0 : (table < 1 || table > 999)) throw new IllegalArgumentException("Invalid table");
         Ticket previous = store.find(id(id));
         if (previous != null) {
-            if (previous.table() != table || previous.quantity() != quantity)
+            if (previous.table() != table || previous.quantity() != quantity || !previous.drink().equals(drink))
                 throw new IllegalStateException("Ticket ID already used");
             return previous;
         }
-        Ticket ticket = new Ticket(id, table, quantity, quote.apply(quantity), Ticket.Stage.PLACED, 0);
-        store.insert(ticket);
-        // In the sandbox DynamoDB Streams and EventBridge deliver the insertion.
-        return store instanceof MemoryStore ? start(id) : ticket;
+        if (quantity < 1 || quantity > 10) throw new IllegalArgumentException("Choose 1 to 10 cups");
+        BigDecimal total = drink.equals(Drink.DEFAULT) ? quote.apply(quantity)
+                : drink.getPrice().multiply(BigDecimal.valueOf(quantity));
+        Ticket ticket = new Ticket(id, table, quantity, total, Ticket.Stage.PLACED, 0, drink);
+        return store.insert(ticket);
     }
 
     Ticket get(String id) {

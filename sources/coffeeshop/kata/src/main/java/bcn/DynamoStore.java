@@ -22,13 +22,17 @@ final class DynamoStore implements Store {
         return db.getItem(r -> r.tableName(table).key(key(id)).consistentRead(true)).item();
     }
 
-    public int stock() {
-        return Integer.parseInt(read("stock").getOrDefault("available", number(0)).n());
+    private String stockKey(String ingredient) {
+        return ingredient.equals("beans") ? "stock" : "stock#" + ingredient;
     }
 
-    public void setStock(int expected, int quantity) {
+    public int stock(String ingredient) {
+        return Integer.parseInt(read(stockKey(ingredient)).getOrDefault("available", number(0)).n());
+    }
+
+    public void setStock(String ingredient, int expected, int quantity) {
         try {
-            db.updateItem(r -> r.tableName(table).key(key("stock"))
+            db.updateItem(r -> r.tableName(table).key(key(stockKey(ingredient)))
                     .updateExpression("SET #a = :new")
                     .conditionExpression(expected == 0 ? "attribute_not_exists(pk) OR #a = :old" : "#a = :old")
                     .expressionAttributeNames(Map.of("#a", "available"))
@@ -43,24 +47,39 @@ final class DynamoStore implements Store {
         if (row.isEmpty()) return null;
         return new Ticket(id, Integer.parseInt(row.get("seat").n()), Integer.parseInt(row.get("qty").n()),
                 new BigDecimal(row.get("price").n()), Ticket.Stage.valueOf(row.get("stage").s()),
-                Integer.parseInt(row.get("cups").n()));
+                Integer.parseInt(row.get("cups").n()),
+                row.containsKey("product") ? new Drink(Drink.Product.valueOf(row.get("product").s()),
+                        Drink.Size.valueOf(row.get("size").s()), Drink.Milk.valueOf(row.get("milk").s()),
+                        row.get("takeaway").bool()) : Drink.DEFAULT);
     }
 
     private Map<String, AttributeValue> item(Ticket t) {
-        return Map.of("pk", text("order#" + t.id()), "orderId", text(t.id()),
+        var row = new java.util.HashMap<>(Map.of("pk", text("order#" + t.id()), "orderId", text(t.id()),
                 "seat", number(t.table()), "qty", number(t.quantity()), "price", number(t.total()),
-                "stage", text(t.stage().name()), "cups", number(t.cups()));
+                "stage", text(t.stage().name()), "cups", number(t.cups())));
+        row.put("product", text(t.drink().product().name()));
+        row.put("size", text(t.drink().size().name()));
+        row.put("milk", text(t.drink().milk().name()));
+        row.put("takeaway", AttributeValue.fromBool(t.drink().takeaway()));
+        return row;
     }
 
-    public void insert(Ticket ticket) {
-        var reserve = TransactWriteItem.builder().update(u -> u.tableName(table).key(key("stock"))
+    private TransactWriteItem reserve(String ingredient, int quantity) {
+        return TransactWriteItem.builder().update(u -> u.tableName(table).key(key(stockKey(ingredient)))
                 .conditionExpression("#a >= :q").updateExpression("SET #a = #a - :q")
                 .expressionAttributeNames(Map.of("#a", "available"))
-                .expressionAttributeValues(Map.of(":q", number(ticket.quantity())))).build();
+                .expressionAttributeValues(Map.of(":q", number(quantity)))).build();
+    }
+
+    public Ticket insert(Ticket ticket) {
+        var writes = new java.util.ArrayList<TransactWriteItem>();
+        ticket.drink().ingredients(ticket.quantity()).forEach((key, count) -> writes.add(reserve(key, count)));
         var create = TransactWriteItem.builder().put(p -> p.tableName(table).item(item(ticket))
                 .conditionExpression("attribute_not_exists(pk)")).build();
         try {
-            db.transactWriteItems(r -> r.transactItems(reserve, create));
+            writes.add(create);
+            db.transactWriteItems(r -> r.transactItems(writes));
+            return ticket;
         } catch (TransactionCanceledException e) {
             if (e.cancellationReasons().stream().noneMatch(r -> "ConditionalCheckFailed".equals(r.code())
                     || "TransactionConflict".equals(r.code()))) throw e;
