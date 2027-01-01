@@ -32,7 +32,7 @@ No laptop or AWS account required. Avoid showing the code before teams compare t
 | 27–39 | Choose measurable non-functional requirements |
 | 39–50 | Group responsibilities into components |
 | 50–75 | Draw one diagram and swap sketches |
-| 75–110 | Run locally, deploy in a sandbox, invoke and clean up |
+| 75–110 | Deploy with [Floci](#floci-workshop), test a ticket and clean up |
 | 110–120 | Compare the sketches with the repository’s C4 context, container and component diagrams |
 
 Use Space for every slide, left/right for chapters and up/down for details. The six community slides are shared with EventStorming. The final chapter uses the Reveal.js Mermaid plugin to render C4 from the diagram text in [kata.html](slides/kata.html).
@@ -71,6 +71,47 @@ Use a unique ID per order (1–48 letters, digits, underscores or hyphens). Refr
 
 Dine-in uses tables 1–999. Takeaway uses 0. STANDARD or LARGE adds €0 or €0.50 per drink. LATTE and CAPPUCCINO require DAIRY or OAT (+€0.30 for oat). ESPRESSO and AMERICANO use NONE. Each cup reserves one bean portion and, when needed, one milk portion in the same transaction. Use GET or PUT /inventory/beans, /inventory/OAT and /inventory/DAIRY. Each holds 100 portions and displays a low-stock warning below 30. The original /inventory route still addresses beans.
 
+### Floci workshop
+
+Use one disposable Linux Docker host per team with the Compose plugin and port 4566 free. The emulator has access to the Docker socket. Use only a trusted checkout. No AWS credentials are needed. Before class, check out workshop-series and install the local build tools above, Terraform 1.14.3 and curl. From the repository root, prepare the dependencies and package.
+
+```bash
+python3 -m venv $HOME/.cafe-venv
+source $HOME/.cafe-venv/bin/activate
+python3 -m pip install boto3
+docker compose -f local/compose.yaml pull
+docker pull public.ecr.aws/lambda/java:25
+./package.sh
+```
+
+[Open the deployment chapter](https://softwarecrafters.barcelona/designing-cloud-native-microservices/kata.html#/7). Keep the virtual environment active. Start Floci and wait for UP. Retry the health check if Docker is still starting.
+
+```bash
+docker compose -f local/compose.yaml up -d
+curl -fsS http://127.0.0.1:4566/_floci/health
+local/floci.sh init
+local/floci.sh validate
+local/floci.sh plan
+```
+
+Locate the counter, table and event routing. Review the local plan again when prompted by apply.
+
+```bash
+local/floci.sh apply
+local/floci.sh output
+python3 local/lambda_test.py && echo 'Delivered'
+```
+
+Expect stock to drop from 10 to 8, HTTP 409 after the first cup and DELIVERED after the second. The script checks these responses silently. For failures inspect `docker compose -f local/compose.yaml logs --tail=80 floci`.
+
+Always clean up, including after a partial apply. Confirm destroy and check that state is empty before running down.
+
+```bash
+local/floci.sh destroy
+terraform -chdir=local/.stack state list
+docker compose -f local/compose.yaml down -v
+```
+
 ### Floci integration
 
 The native and Docker tests use dummy credentials. Keep your local emulator disposable and separate from any AWS sandbox. With Maven, Docker and Java 25, run `TEST_FLOCI=true ./package.sh` to run the Testcontainers persistence contract. For native Floci 2.8.0 listening on 127.0.0.1 port 4566, run `TEST_FLOCI_NATIVE=true ./package.sh` and `python3 local/events_test.py` with boto3 installed. The latter observes the transformed EventBridge payload in a temporary SQS queue. It does not execute Lambda.
@@ -79,7 +120,7 @@ For the full local run, use a dedicated Linux Docker host with the Compose plugi
 
 For manual inspection run `docker compose -f local/compose.yaml up -d` after packaging, then `local/floci.sh init`, `local/floci.sh validate`, `local/floci.sh plan` and `local/floci.sh apply`. State lives in local/.stack. Finish with `local/floci.sh destroy` and `docker compose -f local/compose.yaml down -v`.
 
-### Sandbox
+### Optional AWS sandbox
 
 The Terraform deployment replaces the CDK serverless path. API Gateway requires IAM-signed HTTP requests. The client discovers its URL in SSM Parameter Store. The counter Lambda writes the ticket and stock deduction together in DynamoDB. A filtered EventBridge Pipe sends new PLACED tickets from DynamoDB Streams to the team bus as OrderCreated. An EventBridge rule invokes the preparation Lambda, which moves PLACED to PREPARING. Duplicate events cannot reset progress. Barista updates move the order to READY and a waiter confirms DELIVERED. A separate numeric quote Lambda retains the first exercise. All use the same Java bundle.
 
