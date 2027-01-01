@@ -21,7 +21,7 @@ No laptop or AWS account required. Avoid showing the code before teams compare t
 
 ## 2 · Architecture kata
 
-[Open the kata](https://softwarecrafters.barcelona/designing-cloud-native-microservices/kata.html). No prior session required. A customer orders two Americanos for table 7. The waiter must deliver both together. Teams design the journey from quote to delivery. The runnable example covers pricing only.
+[Open the kata](https://softwarecrafters.barcelona/designing-cloud-native-microservices/kata.html). No prior session required. A customer orders two Americanos for table 7. The waiter must deliver both together. Teams design the journey from quote to delivery. The runnable example reserves stock, tracks individual cups and blocks partial delivery.
 
 | Minutes | Activity |
 | --- | --- |
@@ -37,46 +37,62 @@ Use Space for every slide, left/right for chapters and up/down for details. The 
 
 ### Local exercise
 
-Before the session, install JDK 25, Maven 3.9+, Bash and zip. Run from the repository root.
+Before the session, install JDK 25, Maven 3.9+, Bash, zip and Python 3.10+. From the repository root, build and start Spring Boot 4.2.1 on localhost port 8080. Leave CAFE_TABLE unset locally.
 
 ```bash
 ./package.sh
-java -cp 'sources/coffeeshop/kata/target/*:sources/coffeeshop/kata/target/dependency/*' bcn.Cafe 2
+java -cp 'sources/coffeeshop/kata/target/*:sources/coffeeshop/kata/target/dependency/*' bcn.Cafe
 ```
 
-Expect 5.00 for two Americanos. Try 0 to see rejection. The Spring Boot 4.2.1 handler reuses the order aggregate to quote 1–10 drinks at €2.50 each. No orders are stored or sent to a barista. Discuss what would change if retries caused side effects.
+In another terminal run `python3 exercise.py`. The client stocks the café if needed, submits the same order twice and checks that it reserves only two portions. With one drink ready it expects HTTP 409 on delivery. With both ready it expects DELIVERED and €5.00. Stop the server with Ctrl+C. Local storage resets on exit and preparation starts synchronously.
+
+For the optional persistence integration test, start DynamoDB Local on 127.0.0.1 port 8000, then run `TEST_DYNAMO_LOCAL=true ./package.sh`. The test uses dummy credentials and a disposable test table.
+
+### HTTP contract
+
+| Method and path | Request or result |
+| --- | --- |
+| GET /coffee | Americano at €2.50 |
+| GET /quote/2 | Total for 1–10 drinks, without reserving stock |
+| GET /inventory | Remaining portions |
+| PUT /inventory | Set a count with `{"expected":0,"quantity":10}`. A stale count returns 409 |
+| POST /order | `{"id":"table7-001","table":7,"quantity":2}`. Reuse the same ID and payload to retry |
+| GET /order/{id} | Stage, price, table, quantity and readyCount |
+| PUT /coffee/{id}/{cup} | Mark cup 1 through quantity ready. Repeating a cup is safe |
+| PUT /order/{id}/deliver | Deliver a READY order. Repeating delivery is safe |
+
+Use a unique ID per order (1–48 letters, digits, underscores or hyphens). Refresh after a conflict. An order cannot be changed by reusing its ID. There is one product, one stock count and no payment or cancellation flow.
 
 ### Sandbox
 
-One operator per team needs Terraform 1.6+, AWS CLI v2 and temporary credentials in an authorised sandbox with IAM role creation, PassRole and Lambda permissions. Use a unique team name. AWS charges may apply. Keep state local and use the same directory, account and region through cleanup.
+The Terraform deployment replaces the CDK serverless path. API Gateway requires IAM-signed HTTP requests. The client discovers its URL in SSM Parameter Store. The counter Lambda writes the ticket and stock deduction together in DynamoDB. A filtered EventBridge Pipe sends new PLACED tickets from DynamoDB Streams to the team bus as OrderCreated. An EventBridge rule invokes the preparation Lambda, which moves PLACED to PREPARING. Duplicate events cannot reset progress. Barista updates move the order to READY and a waiter confirms DELIVERED. A separate numeric quote Lambda retains the first exercise. All use the same Java bundle.
+
+Use one operator and one unique team name per sandbox. Use temporary credentials with permissions for the listed services, Lambda execution roles, PassRole and CloudWatch Logs. The client needs ssm:GetParameter and execute-api:Invoke. Anyone with full API access can perform all café roles. Keep credentials, plans and local state private. AWS charges may apply. This is a disposable workshop stack. Destroying it deletes the tickets and stock.
+
+Before class, run the build above and install Terraform 1.6+, AWS CLI v2 and boto3 in a Python virtual environment. Allow time for provisioning. Run from the repository root.
 
 ```bash
-cd terraform
 export AWS_REGION=eu-west-1 TF_VAR_team=table7
 aws sts get-caller-identity
-terraform init
-terraform validate
-terraform plan -out=cafe.tfplan
+terraform -chdir=terraform init
+terraform -chdir=terraform validate
+terraform -chdir=terraform plan -out=cafe.tfplan
 ```
 
-Check the account and plan. Expect only a Lambda execution role without attached permissions and one private Java 25 function. Stop if anything else changes.
+Confirm the account, region and team. Review the resources described above and their IAM policies. Stop on unexpected changes. Apply only the reviewed plan.
 
 ```bash
-terraform apply cafe.tfplan
-aws lambda invoke --function-name "$(terraform output -raw function_name)" \
-  --cli-binary-format raw-in-base64-out --payload '2' /tmp/cafe-result.json
-cat /tmp/cafe-result.json
+terraform -chdir=terraform apply cafe.tfplan
+python3 exercise.py --team "$TF_VAR_team"
 ```
 
-Check for no FunctionError and a numeric result of 5. Repeat the invocation. Explain why two equal quotes say nothing about duplicate tickets. Without sandbox access, repeat the local command and review [main.tf](terraform/main.tf) instead.
+The client polls for preparation before marking cups ready. If a ticket stays PLACED, inspect the pipe, rule and preparation logs. Use the same ID when investigating retries. This teaching stack has no dead-letter recovery workflow.
 
-Always clean up, including after a partial apply. Review the destroy plan before confirming.
+Always clean up, including after a partial apply. Use the same account, directory, team and region. Review the destroy plan before confirming and verify the state list is empty.
 
 ```bash
-terraform destroy
-terraform state list
+terraform -chdir=terraform destroy
+terraform -chdir=terraform state list
 ```
-
-An empty list indicates no remaining managed resources in this state.
 
 Adapted from [AWS Samples](https://github.com/aws-samples/designing-cloud-native-microservices-on-aws) under the [original license](LICENSE).

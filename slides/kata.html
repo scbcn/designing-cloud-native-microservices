@@ -32,7 +32,7 @@
 <a href="#/4"><strong>00:27</strong>Identify non-functional requirements</a>
 <a href="#/5"><strong>00:39</strong>Find key components</a>
 <a href="#/6"><strong>00:50</strong>Draw and compare architecture diagrams</a>
-<a href="#/7"><strong>01:15</strong>Run the quote, deploy with Terraform and clean up</a>
+<a href="#/7"><strong>01:15</strong>Run an order, deploy with Terraform and clean up</a>
 <a href="#/8"><strong>01:50</strong>Read the repository through three C4 diagrams</a></nav></section>
 <section>
 <section><small>00:08 · 7 min</small><h2>Two Americanos for table 7</h2><p>A customer orders two drinks at the counter. The barista makes the first while the second is still brewing. The waiter needs to know when to deliver them.</p><div>For this exercise, the café promises to deliver both together. How will staff know which drinks belong to the same order?</div></section>
@@ -55,29 +55,35 @@
 <section><small>01:05 · 10 min</small><h2>Swap sketches</h2><p>Ask another team to follow your arrows. Can they tell why the waiter waited? Where does your drawing support a quality target?</p><div>Each team shares one decision, its cost and one assumption that could change it.</div></section>
 </section>
 <section>
-<section><small>01:15 · 10 min · Local exercise</small><h2>What actually runs?</h2><p>The workshop code covers the price quote. It accepts a quantity and returns a total. It never saves an order or tells a waiter to leave.</p><div>Follow the <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series#local-exercise">local exercise</a>. Run <code>./package.sh</code>, then try 2 and 0. Expect €5.00 and a rejection.</div></section>
-<section><small>01:25 · 10 min · AWS sandbox</small><h2>Review the Terraform plan</h2><p>Terraform describes the AWS resources to create. Choose one operator per team. Check the sandbox account, region and team name. AWS charges may apply.</p><div>Follow the <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series#sandbox">sandbox instructions</a>. Expect one execution role and one private Lambda function. Apply only the reviewed plan. Without a sandbox, use the local exercise.</div></section>
-<section><small>01:35 · 5 min · Try the same input twice</small><h2>What did we prove?</h2><p>Invoke the function twice with the number 2. Compare each result with the local quote.</p><div>A repeated price tells us the calculation agrees. Does it tell us whether two drinks were prepared?</div></section>
+<section><small>01:15 · 10 min · Local exercise</small><h2>What actually runs?</h2><p>The counter checks stock, prices both drinks and issues one ticket. Can the waiter take a single cup?</p><div>Follow the <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series#local-exercise">local exercise</a>. Start Spring Boot and run <code>python3 exercise.py</code>. Find the rejected delivery and the €5.00 total.</div></section>
+<section><small>01:25 · 10 min · AWS sandbox</small><h2>Review the Terraform plan</h2><p>Terraform describes the AWS resources to create. Choose one operator per team. Check the sandbox account, region and team name. AWS charges may apply.</p><div>Follow the <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series#sandbox">sandbox instructions</a>. Check the API, Lambdas, stock and order table, event routing and permissions. Apply only the reviewed plan. Local teams can trace the same ticket.</div></section>
+<section><small>01:35 · 5 min · Try the same input twice</small><h2>What did we prove?</h2><p>Run the sandbox exercise. It submits one ticket twice. Check the stock count and follow the ticket from preparation to delivery.</p><div>What stops a retry from consuming extra stock? Which response proves the waiter had to wait?</div></section>
 <section><small>01:40 · 10 min · Cleanup</small><h2>Leave the sandbox empty</h2><p>Use the same account, directory and team. Run <code>terraform destroy</code>, review the plan and confirm the expected removals.</p><div>Check <code>terraform state list</code> is empty. Resolve leftovers before leaving. <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series#sandbox">Cleanup instructions</a></div></section>
 </section>
 <section>
-<section><small>01:50 · 10 min · C4</small><h2>Three views of one quote</h2><p>C4 is a way to draw software at different scales. Start with the people who use it, then show what runs, then look inside the application.</p><div>Compare your sketch with the <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series">repository</a>. Which parts of the café story did your team cover beyond pricing?</div></section>
+<section><small>01:50 · 10 min · C4</small><h2>Three views of one order</h2><p>C4 is a way to draw software at different scales. Start with the people who use it, then show what runs, then look inside the application.</p><div>Compare your sketch with the <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series">repository</a>. Which component in your sketch decides when an order is ready?</div></section>
 <section class="diagram"><small>C4 · 1 of 3</small><h2>Context · Who uses it?</h2><div class="mermaid"><pre>C4Context
-Person(team, "Workshop participant", "Uses the AWS CLI")
-System(cafe, "Café quote", "Prices Americanos")
-Rel(team, cafe, "Requests quote")</pre></div><p>The participant sends a quantity through the AWS command line and receives a total. The waiter and barista appear only in the design exercise.</p></section>
-<section class="diagram"><small>C4 · 2 of 3</small><h2>Containers · What runs?</h2><div class="mermaid"><pre>C4Container
-Person(team, "Workshop participant", "Uses the AWS CLI")
-Container(fn, "Quote function", "AWS Lambda", "Java 25 and Spring Boot")
-Rel(team, fn, "Invokes", "AWS CLI")</pre></div><p>A C4 container is a running application or data store. Terraform defines one function and its execution role. There is no database.</p></section>
-<section class="diagram"><small>C4 · 3 of 3</small><h2>Components · Who calculates the total?</h2><div class="mermaid"><pre>C4Component
-Container_Boundary(fn, "Quote function") {
-Component(handler, "Cafe.Handler", "Java", "Receives quantity")
-Component(quote, "Cafe.quote", "Spring bean", "Checks 1 to 10 cups")
-Component(order, "Order", "orders-domain", "Totals the items")
+Person(team, "Workshop team", "Plays the café roles")
+System(cafe, "Café service", "Tracks stock and orders")
+Rel(team, cafe, "Runs a ticket")</pre></div><p>The exercise client plays the counter, barista and waiter. It discovers the API in Parameter Store and signs requests with AWS credentials.</p></section>
+<section class="diagram"><small>C4 · 2 of 3</small><h2>Containers · How does work start?</h2><div class="mermaid"><pre>C4Container
+Container(api, "Counter", "Lambda", "API Gateway entry")
+ContainerDb(db, "Tickets and stock", "DynamoDB")
+Container(events, "OrderCreated", "EventBridge", "Pipe and bus")
+Container(prep, "Preparation", "Lambda")
+Rel(api, db, "Reserves")
+Rel(db, events, "Streams")
+Rel(events, prep, "Starts")
+Rel(prep, db, "Updates")
+UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")</pre></div><p>The counter saves the ticket and reserves stock together. A stream publishes the new order. Preparation marks it PREPARING. The standalone quote function runs separately.</p></section>
+<section class="diagram"><small>C4 · 3 of 3</small><h2>Components · Can the waiter leave?</h2><div class="mermaid"><pre>C4Component
+Container_Boundary(fn, "Counter Lambda") {
+Component(api, "Counter", "HTTP adapter")
+Component(orders, "Orders", "Spring service")
+Component(store, "DynamoStore", "Persistence")
 }
-Rel(handler, quote, "Calls")
-Rel(quote, order, "Calls Order")</pre></div><p>The handler calls the quote function. It builds an item at €2.50 per cup and asks the order for its total. All three parts run together.</p></section>
+Rel(api, orders, "Calls")
+Rel(orders, store, "Saves")</pre></div><p>Orders asks the ticket to check each numbered cup. Only a complete ticket can move to DELIVERED. A conditional write protects against concurrent updates.</p></section>
 <section><small>Finish at 02:00</small><h2>Where does your design go further?</h2><p>Point to the last step the code supports. Which requirement would you tackle next, and why?</p><div><a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series/terraform">Terraform</a> · <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series/sources/coffeeshop">Java modules</a> · <a href="index.html">Workshop menu</a></div></section>
 </section>
 </div></div>
