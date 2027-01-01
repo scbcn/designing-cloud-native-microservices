@@ -26,6 +26,10 @@ resource "aws_iam_role_policy" "pipe" {
       Effect   = "Allow"
       Action   = "events:PutEvents"
       Resource = aws_cloudwatch_event_bus.cafe.arn
+      }, {
+      Effect   = "Allow"
+      Action   = "sqs:SendMessage"
+      Resource = aws_sqs_queue.failed.arn
     }]
   })
 }
@@ -37,8 +41,12 @@ resource "aws_pipes_pipe" "orders" {
   target   = aws_cloudwatch_event_bus.cafe.arn
   source_parameters {
     dynamodb_stream_parameters {
-      starting_position = "TRIM_HORIZON"
-      batch_size        = 1
+      starting_position      = "TRIM_HORIZON"
+      batch_size             = 1
+      maximum_retry_attempts = 3
+      dead_letter_config {
+        arn = aws_sqs_queue.failed.arn
+      }
     }
     filter_criteria {
       filter {
@@ -82,5 +90,12 @@ resource "aws_cloudwatch_event_target" "prepare" {
   rule           = aws_cloudwatch_event_rule.created.name
   arn            = aws_lambda_function.worker["preparation"].arn
   input_path     = "$.detail"
-  depends_on     = [aws_lambda_permission.prepare]
+  dead_letter_config {
+    arn = aws_sqs_queue.failed.arn
+  }
+  retry_policy {
+    maximum_event_age_in_seconds = 600
+    maximum_retry_attempts       = 3
+  }
+  depends_on = [aws_lambda_permission.prepare, aws_sqs_queue_policy.events, aws_lambda_function_event_invoke_config.prepare]
 }
