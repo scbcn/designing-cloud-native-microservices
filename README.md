@@ -4,6 +4,8 @@ Two independent workshops for Software Crafters Barcelona. [Open the slides](htt
 
 ## 1 · Introduction to EventStorming
 
+[Facilitator pack, original requirements and printable challenges](docs/README.md)
+
 Runroom, Barcelona · 13 January 2027 · 18:30–20:30 CET
 
 Provide a paper roll, markers, orange, blue and lilac notes for each team of 4–6. Everyone models the same visit. A customer orders two Americanos, a barista prepares them, a waiter delivers them to table 7, a friend joins the customer and the table is cleared after they leave. Leave payment timing open.
