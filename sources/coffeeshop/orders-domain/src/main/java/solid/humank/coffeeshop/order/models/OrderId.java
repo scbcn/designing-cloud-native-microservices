@@ -23,13 +23,8 @@ public class OrderId extends EntityId {
         String[] idString = transRequest.split("-");
         String dateString = idString[1];
 
-        String formattedDateString = new StringBuilder(dateString)
-                .insert(4, "/")
-                .insert(7, "/")
-                .toString();
-
-        OffsetDateTime createdDate = OffsetDateTime.parse(formattedDateString, 
-            DateTimeFormatter.ofPattern("yyyy/MM/dd'T'HHmmss"));
+        OffsetDateTime createdDate = java.time.LocalDateTime.parse(dateString,
+                DateTimeFormatter.ofPattern("uuuuMMddHHmmss")).atOffset(java.time.ZoneOffset.UTC);
         
         return new OrderId(Long.parseLong(idString[2]), createdDate);
     }

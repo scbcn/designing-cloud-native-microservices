@@ -1,0 +1,17 @@
+:root{color:#26221e;background:#faf5eb;font:22px/1.4 system-ui}
+body{margin:0}
+main{max-width:880px;margin:10vh auto;padding:5vw}
+h1,h2{font: bold 1.8em/1.08 Georgia;margin:.4em 0;letter-spacing:-.04em}
+main h1{font-size:clamp(50px,8vw,95px)}
+a{color:#075e54;text-underline-offset:.2em}
+main a{display:block;border-top:2px solid;padding:1em 0;font-weight:bold}
+.reveal{font:36px/1.36 system-ui;color:#26221e;--r-link-color:#075e54}
+.reveal .slides{text-align:left}
+.reveal .slides section{padding:0 40px;box-sizing:border-box}
+small{font:bold 20px/1.4 monospace;text-transform:uppercase;letter-spacing:.1em;color:#96401b}
+b{color:#075e54}
+.cards{display:flex;gap:25px;margin:45px 0}
+.cards span{flex:1;background:#ffb164;padding:24px;font:30px/1.2 system-ui;box-shadow:0 6px 0 #0001;transform:rotate(-2deg)}
+.cards .command{background:#96d6f1;transform:rotate(2deg)}
+.cards .rule{background:#d9baf7}
+code{font-size:.83em}
