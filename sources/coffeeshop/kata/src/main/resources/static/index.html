@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café 7 · Barcelona</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f1e7;color:#233c34;font:17px/1.5 system-ui;margin:0 auto;padding:5vw;max-width:1120px}
+header,article,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2{font:normal 2rem Georgia;margin:.4em 0}h1{font-size:clamp(3rem,9vw,6rem);letter-spacing:-.06em}
+small{font:bold .8rem monospace;letter-spacing:.08em;text-transform:uppercase}
+main{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:2rem 0}
+section{padding:24px;border-radius:20px;background:#fffdf8}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+button,input,select{font:inherit;padding:.65rem .8rem;border-radius:9px;border:1px solid #a7b3a5;max-width:100%;color:inherit;background:white}
+input,select{display:block;width:100%;margin-top:.25rem}
+button{color:white;background:#135747;border:none;font-weight:600;cursor:pointer}
+button:disabled{opacity:.48;cursor:default}
+article{border-top:1px dashed #aaad99;padding:.7rem 0}
+form button,form label:first-child{grid-column:1/-1}
+#ticket{background:#ffe3ab;overflow-wrap:anywhere}#notice,.low{color:#973a17;font-weight:bold}
+#stock{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr)}
+@media(max-width:740px){main,#stock{grid-template-columns:1fr}section{padding:16px}}
+</style></head>
+<body>
+<header><div><small>Software Crafters Barcelona</small><h1>Café 7</h1></div><button id="refresh">Refresh counter</button></header>
+<p id="notice" role="status">Restock beans before your first order.</p>
+<main>
+<section><small>01 / Counter</small><h2>New order</h2>
+<form id="buy">
+<label>Drink<select id="product" required></select></label>
+<label>Size<select id="size"><option value="STANDARD">Standard</option><option value="LARGE">Large +€0.50</option></select></label>
+<label>Milk<select id="milk"><option value="NONE">None</option><option value="DAIRY">Dairy</option><option value="OAT">Oat +€0.30</option></select></label>
+<label>Cups<input id="qty" type="number" min="1" max="10" value="2" required></label>
+<label>Table · 0 to go<input id="seat" type="number" min="0" max="999" value="7" required></label>
+<button id="submit" disabled>Place order</button>
+</form></section>
+<section id="ticket"><small>02 / Barista &amp; waiter</small><h2>Current ticket</h2>
+<p id="details">Your ticket will appear here.</p><div id="actions"></div>
+</section>
+</main>
+<section><small>03 / Pantry</small><h2>Stock in portions</h2><div id="stock"></div></section>
+<script src="counter.js"></script>
+</body></html>
