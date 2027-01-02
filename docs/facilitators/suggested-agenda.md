@@ -10,7 +10,9 @@ Provide a paper roll, markers, orange, blue and lilac notes for each team of 4�
 
 | Minutes | Activity |
 | --- | --- |
-| 0–20 | Form teams, read the story, agree on scope |
+| 0–6 | Welcome and community introduction |
+| 6–11 | Explain EventStorming, its origins and why “ready” can mean two things |
+| 11–20 | Form teams, read the story, agree on scope |
 | 20–50 | Write past-tense events silently, then order them |
 | 50–80 | Add commands, actors and rules |
 | 80–95 | Test partial delivery. Advanced teams can add aggregates and bounded contexts |
