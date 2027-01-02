@@ -14,11 +14,15 @@ Working alone, play one role at a time and retell the story from each perspectiv
 
 | Minutes | Activity |
 | --- | --- |
-| 0–11 | Meet the community and explore what “ready” means |
-| 11–20 | [Try a morning timeline](warm-up.md), learn [four types of note](concepts.md) and read the [visit](../business-requirements.md) |
-| 20–80 | [Build the board in four passes](exercise.md) |
-| 80–95 | Test one cup and optionally [explore boundaries](advanced-concepts.md) |
-| 95–115 | Compare a neighbour’s board or your second version with [a worked example](worked-example.md) |
-| 115–120 | Write what changed your mind and who could answer the remaining question |
+| 0–6 | Welcome, community and agenda |
+| 6–15 | Discover why people disagree about “ready”, how EventStorming works and where it came from |
+| 15–25 | Form teams and agree on the scope of the [café visit](../business-requirements.md) |
+| 25–55 | [Explore](exercise.md) individually for 15 minutes, then build one timeline per team for 15 minutes |
+| 55–85 | Explain requests and actors, then policies, in two 15-minute passes. Use the [note guide](concepts.md) as needed |
+| 85–100 | Test one-cup delivery for 10 minutes. Spend five minutes on another test or [optional boundaries](advanced-concepts.md) |
+| 100–120 | Compare boards for 15 minutes, then record a decision and a question in five minutes |
 
 [Slides](https://softwarecrafters.barcelona/designing-cloud-native-microservices/events.html) · [Library](../README.md)
+
+
+Optional practice before the session · [Morning timeline](warm-up.md)

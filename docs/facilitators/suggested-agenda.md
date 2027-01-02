@@ -10,14 +10,13 @@ Provide a paper roll, markers, orange, blue and yellow notes for each team of 4�
 
 | Minutes | Activity |
 | --- | --- |
-| 0–6 | Welcome and community introduction |
-| 6–11 | Explain EventStorming, its origins and why “ready” can mean two things |
-| 11–20 | Form teams, read the story, agree on scope |
-| 20–50 | Write past-tense events silently, then order them |
-| 50–80 | Add commands, actors and rules |
-| 80–95 | Test partial delivery. Advanced teams can add aggregates and bounded contexts |
-| 95–115 | Compare boards and challenge assumptions |
-| 115–120 | Save one decision and one question |
+| 0–6 | Welcome, community and agenda |
+| 6–15 | Discover why people disagree about “ready”, how EventStorming works and where it came from |
+| 15–25 | Form teams and agree on the scope of the [café visit](../business-requirements.md) |
+| 25–55 | [Explore](../eventstorming/exercise.md) individually for 15 minutes, then build one timeline per team for 15 minutes |
+| 55–85 | Explain requests and actors, then policies, in two 15-minute passes. Use the [note guide](../eventstorming/concepts.md) as needed |
+| 85–100 | Test one-cup delivery for 10 minutes. Spend five minutes on another test or [optional boundaries](../eventstorming/advanced-concepts.md) |
+| 100–120 | Compare boards for 15 minutes, then record a decision and a question in five minutes |
 
 No laptop or AWS account required. Avoid showing the code before teams compare their models.
 
@@ -27,13 +26,15 @@ No laptop or AWS account required. Avoid showing the code before teams compare t
 
 | Minutes | Activity |
 | --- | --- |
-| 0–15 | Welcome, café challenge and teams |
-| 15–27 | Write testable functional requirements |
-| 27–39 | Choose measurable non-functional requirements |
-| 39–50 | Group responsibilities into components |
-| 50–75 | Draw one diagram and swap sketches |
-| 75–110 | Deploy with [Floci](../hands-on/floci-deployment.md), test a ticket and clean up |
-| 110–120 | Compare the sketches with the repository’s C4 context, container and component diagrams |
+| 0–6 | Meet the community |
+| 6–11 | Define the kata and agree on the output |
+| 11–20 | Read the challenge and name the first and last interactions |
+| 20–30 | Write five functional requirements |
+| 30–40 | Choose three measurable quality targets |
+| 40–50 | Group responsibilities into components |
+| 50–75 | Draw for 15 minutes, then exchange sketches and report decisions for 10 |
+| 75–105 | Predict outcomes and compare with one implementation shown by the presenter |
+| 105–120 | Compare three C4 views and record one trade-off and an untested target |
 
-Use Space for every slide, left/right for chapters and up/down for details. The six community slides are shared with EventStorming. The final chapter uses the Reveal.js Mermaid plugin to render C4 from the diagram text in [kata.html](../../slides/kata.html).
+Use the [presenter runbook](kata-demo.md) for the showcase. Use Space for every slide, left/right for chapters and up/down for details. The six community slides are shared with EventStorming. The final chapter uses the Reveal.js Mermaid plugin to render C4 from the diagram text in [kata.html](../../slides/kata.html).
 
