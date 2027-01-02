@@ -20,10 +20,31 @@
 .reveal .trace{width:100%;border-collapse:collapse;font-size:29px}
 .trace td,.trace th{border-bottom:2px solid #c9c4b8;padding:12px 8px;text-align:left}
 .trace th{color:#075e54}
+.touch-tip,#touch-nav{display:none}
+.reveal .map img{object-fit:contain}
+@media (pointer:coarse),(max-width:760px){
+  .reveal{height:calc(100% - 58px - env(safe-area-inset-bottom))!important}
+  .reveal .controls,.reveal .keys{display:none!important}
+  .reveal .touch-tip{display:block;color:#075e54;font-size:30px}
+  #touch-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:center;gap:3px;padding:6px 0 calc(6px + env(safe-area-inset-bottom));background:#153b36;color:white;font:600 13px system-ui}
+  #touch-nav div{display:flex;align-items:center;gap:2px}
+  #touch-nav button{background:#24564e;color:white;border:0;border-radius:7px;min-width:44px;height:46px;font:700 22px system-ui;padding:0}
+  #touch-nav button:disabled{opacity:.42}
+  #touch-nav #toc{font-size:13px;width:56px;background:#ffe8b0;color:#153b36}
+  #touch-nav span{min-width:24px;text-align:center}
+}
+@media (orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:760px){
+  .reveal .slides section{padding:0 24px}
+  .reveal h2{font-size:1.43em}
+  .reveal nav a{font-size:29px;padding:10px 0}
+  .reveal .hint{font-size:29px}
+  .reveal .map img{height:auto;width:100%}
+  .reveal .trace{font-size:24px}
+}
 </style>
 <div class="reveal"><div class="slides">
 <section>
-<section><small>Software Crafters Barcelona</small><h1>Architecture kata</h1><p>Two Americanos for table 7</p><p class="hint">↓ Meet the community &nbsp; · &nbsp; → Agenda &nbsp; · &nbsp; Space Follow every slide</p></section>
+<section><small>Software Crafters Barcelona</small><h1>Architecture kata</h1><p>Two Americanos for table 7</p><p class="hint keys">← → Chapters &nbsp; · &nbsp; ↑ ↓ Details &nbsp; · &nbsp; Space All slides</p><p class="touch-tip">Swipe left for the next chapter or up for details.</p></section>
 <section class="community" data-background-color="#fff"><img src="community/3.png" alt="Software Crafters Barcelona"></section>
 <section class="community" data-background-color="#fff"><img src="community/4.png" alt="Code of Conduct. Be excellent to each other. softwarecrafters.barcelona/coc.html"></section>
 <section class="community" data-background-color="#fff"><img src="community/5.png" alt="A volunteer community for developers of all experience levels. Founded in 2013, with over 3,000 members."></section>
@@ -38,7 +59,7 @@
 <a href="#/3"><strong>00:20</strong>Identify five behaviours</a>
 <a href="#/4"><strong>00:30</strong>Choose three quality targets</a>
 <a href="#/5"><strong>00:40</strong>Find the components</a>
-<a href="#/6"><strong>00:50</strong>Draw, exchange and present designs</a>
+<a href="#/6"><strong>00:50</strong>Draw, exchange and test a scenario</a>
 <a href="#/7"><strong>01:15</strong>Watch the presenter trace one implementation</a>
 <a href="#/8"><strong>01:45</strong>Compare C4 views and reflect</a></nav></section>
 <section><small>00:06 · 5 minutes</small><h2>What is an architecture kata?</h2><p>A kata is a practice exercise. Your team will draw a system, defend a decision and explain its cost. Several designs can work.</p><div>Use paper and pens. We’ll judge each sketch by the behaviour it explains, the failures it handles and the trade-offs it makes.</div></section>
@@ -62,7 +83,12 @@
 </section>
 <section>
 <section><small>00:50 · 15 minutes</small><h2>Draw one architecture diagram</h2><p>Put people outside a line marking your system. Draw boxes for components and cylinders for stored information. Label arrows with what travels between boxes.</p><div>Use dashed arrows for work that happens later. Add a key. Trace the quote, lost response, early refusal and final handoff.</div></section>
-<section><small>01:05 · 10 minutes</small><h2>Exchange sketches and report back</h2><p>Pair up with another team. Spend five minutes tracing their sketch. Find where the order survives a restart and where an early delivery is refused.</p><div>Use the next five minutes for each team to present one decision, its cost and a quality target it supports.</div></section>
+<section><small>01:05 · 10 minutes</small><h2>Exchange sketches</h2><p>Pair up. Spend five minutes tracing the other team’s sketch or testing one scenario. Change one arrow or rule.</p><div>Use the last five minutes to share a decision, its cost and the quality target it supports.</div><p class="hint"><a href="#/6/2">↓ Optional deep dives</a> &nbsp; · &nbsp; <a href="#/7">→ Presenter showcase</a></p></section>
+<section class="scenario"><small>Optional deep dive · 1 of 5 · Pick one</small><h2>What if the table is missing?</h2><p>The counter accepts a dine-in order without a destination. The first cup is already brewing.</p><div>Reject incomplete orders up front or hold them for staff to resolve? Mark who can fix the ticket. How does takeaway differ?</div><p class="hint"><a href="#/6/1">Return to sketches</a> &nbsp; · &nbsp; <a href="#/7">Continue to showcase →</a></p></section>
+<section class="scenario"><small>Optional deep dive · 2 of 5 · Pick one</small><h2>What if the drink is wrong?</h2><p>The waiter finds a latte on a tray for two Americanos. The milk and beans have already been used.</p><div>Reopen the ticket or link a replacement? Show how you stop delivery, account for waste and avoid charging twice.</div><p class="hint"><a href="#/6/1">Return to sketches</a> &nbsp; · &nbsp; <a href="#/7">Continue to showcase →</a></p></section>
+<section class="scenario"><small>Optional deep dive · 3 of 5 · Pick one</small><h2>What if milk runs low?</h2><p>Oat milk falls from 30 portions to 29. Ten more orders arrive before anyone refills it.</p><div>Warn on every order or only when stock crosses the threshold? Mark where you remember the warning and decide when to reset it.</div><p class="hint"><a href="#/6/1">Return to sketches</a> &nbsp; · &nbsp; <a href="#/7">Continue to showcase →</a></p></section>
+<section class="scenario"><small>Optional deep dive · 4 of 5 · Pick one</small><h2>What if a retry changes size?</h2><p>Staff lose the response for ticket A. They submit A again, this time with two large drinks instead of two standard ones.</p><div>Reject the changed request or allow a separate amendment? Trace the price and stock. How would staff know which version won?</div><p class="hint"><a href="#/6/1">Return to sketches</a> &nbsp; · &nbsp; <a href="#/7">Continue to showcase →</a></p></section>
+<section class="scenario"><small>Optional deep dive · 5 of 5 · Pick one</small><h2>What if a customer cancels?</h2><p>Extend the scope to payment. A customer has paid for two cups and cancels after the first has been brewed.</p><div>Which ingredients can you release? Mark who approves the refund and how the team distinguishes a discarded cup from an unused portion.</div><p class="hint"><a href="#/6/1">Return to sketches</a> &nbsp; · &nbsp; <a href="#/7">Continue to showcase →</a></p></section>
 </section>
 <section>
 <section><small>01:15 · 5 minutes · Presenter showcase</small><h2>Predict before we look</h2><p>Keep your sketches open. The presenter will show one implementation. You can follow the entire demo on paper.</p><div>Start with ten portions. Ticket A for two cups arrives twice. Predict the stock left and what the waiter sees after each cup.</div></section>
@@ -108,11 +134,49 @@ UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")</pre></div><p>Orders
 <section><small>01:55 · 5 minutes · Finish at 02:00</small><h2>What would you change?</h2><p>Name one decision you would keep, its cost and one quality target the demo did not prove. What test would give you the missing evidence?</p><div><a href="https://github.com/scbcn/designing-cloud-native-microservices/blob/7c8c2572a2d552519c3559e0b1f14fa29e367787/docs/architecture-kata/README.md">Solo guide</a> · <a href="https://github.com/scbcn/designing-cloud-native-microservices/blob/7c8c2572a2d552519c3559e0b1f14fa29e367787/docs/hands-on/floci-deployment.md">Optional lab after the session</a> · <a href="index.html">Menu</a></div></section>
 </section>
 </div></div>
+<nav id="touch-nav" aria-label="Slide navigation">
+<div><button data-move="left" aria-label="Previous chapter">←</button><span>Ch.</span><button data-move="right" aria-label="Next chapter">→</button></div>
+<button id="toc">Agenda</button>
+<div><button data-move="up" aria-label="Previous detail">↑</button><span>Detail</span><button data-move="down" aria-label="Next detail">↓</button></div>
+</nav>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js-mermaid-plugin@11.12.3/plugin/mermaid/mermaid.js"></script>
 <script>
-Reveal.initialize({hash:true,slideNumber:'h.v',transition:'fade',width:1100,height:700,
+const portrait = matchMedia('(orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:760px)')
+const size = () => portrait.matches ? {width:700,height:1080} : {width:1100,height:700}
+const moves = document.querySelectorAll('[data-move]')
+function updateNavigation(){
+  const routes = Reveal.availableRoutes()
+  for (const button of moves) button.disabled = !routes[button.dataset.move]
+}
+Reveal.initialize({hash:true,slideNumber:'h.v',transition:matchMedia('(pointer:coarse)').matches ? 'none' : 'fade',scrollActivationWidth:null,minScale:0.1,touch:true,...size(),
   plugins:window.RevealMermaid ? [RevealMermaid] : [],
   mermaid:{theme:'default',c4:{c4ShapeMargin:80,width:200,diagramMarginX:15,diagramMarginY:25}}
+}).then(() => {
+  function bind(button, action) {
+    button.addEventListener('click', action)
+    let start
+    button.addEventListener('touchstart', e => { start = e.touches[0] }, {passive:true})
+    button.addEventListener('touchend', e => {
+      const end = e.changedTouches[0]
+      e.preventDefault()
+      if (start && !button.disabled && Math.hypot(end.clientX-start.clientX,end.clientY-start.clientY)<12) action()
+      start = null
+    }, {passive:false})
+  }
+  for (const button of moves) bind(button, () => {
+    const {h,v} = Reveal.getIndices()
+    switch (button.dataset.move) {
+      case 'left': return Reveal.slide(h-1,0)
+      case 'right': return Reveal.slide(h+1,0)
+      case 'up': return Reveal.slide(h,v-1)
+      case 'down': return Reveal.slide(h,v+1)
+    }
+  })
+  bind(document.getElementById('toc'), () => Reveal.slide(1,0))
+  Reveal.on('slidechanged', updateNavigation)
+  portrait.addEventListener('change', () => Reveal.configure(size()))
+  updateNavigation()
+  document.getElementById("touch-nav").dataset.ready = "true"
 })
 </script></html>
