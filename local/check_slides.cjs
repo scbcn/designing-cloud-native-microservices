@@ -40,6 +40,13 @@ async function check(browser) {
         return !!Reveal.getSlide(h,v)
       }, hash), hash)
     }
+    if (name === 'events') {
+      await page.click('nav a[href="#/2"]')
+      for (const title of ['What is EventStorming?', 'Who created it?', 'Why put the story on a wall?', 'Who will tell the story?', 'Two Americanos for table 7']) {
+        await page.waitForFunction(title => Reveal.getCurrentSlide().querySelector('h2')?.textContent === title, title)
+        if (title !== 'Two Americanos for table 7') await page.keyboard.press('ArrowDown')
+      }
+    }
     if (name === 'kata') {
       for (let i=0; i<3; i++) {
         const slide = page.locator('section.diagram').nth(i)
