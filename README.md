@@ -29,6 +29,12 @@ Open [the counter](http://127.0.0.1:8080/) or run `python3 exercise.py` in anoth
 
 Follow the [35-minute deployment lab](docs/hands-on/floci-deployment.md) on a prepared Docker host. See [the architecture](docs/architecture/README.md) to trace a ticket through the code.
 
+## One order on AWS
+
+[![From a signed counter request through DynamoDB and EventBridge to preparation, monitoring and recovery](docs/architecture/cafe-infrastructure.svg)](docs/architecture/cafe-infrastructure.svg)
+
+[Read the diagram](docs/architecture/README.md) to compare the AWS entry point with the local Floci test.
+
 ## Explore further
 
 [All guides](docs/README.md) · [Facilitator pack](docs/facilitators/README.md) · [Original workshop archive](docs/reference/original-workshop/README.md) · [Contributing](CONTRIBUTING.md)
