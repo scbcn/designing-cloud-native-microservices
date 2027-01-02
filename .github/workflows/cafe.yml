@@ -1,11 +1,23 @@
 name: Café integration
 on:
   push:
-    branches: [workshop-series]
+    branches: [main, workshop-series]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 local/check_docs.py
+      - run: npm install --prefix "$RUNNER_TEMP/preview" --ignore-scripts playwright-core@1.56.1 mermaid@11.12.2
+      - run: NODE_PATH="$RUNNER_TEMP/preview/node_modules" node local/check_slides.cjs
   integration:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -24,3 +36,4 @@ jobs:
           terraform_wrapper: false
       - run: python3 -m pip install boto3
       - run: local/ci.sh
+      - run: bash local/smoke.sh
