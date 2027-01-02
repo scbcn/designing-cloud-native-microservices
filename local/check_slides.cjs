@@ -95,6 +95,43 @@ async function check(browser) {
     }
     console.log(name, 'navigation and visuals OK')
   }
+  const mobile = await browser.newPage({viewport:{width:320,height:568},isMobile:true,hasTouch:true})
+  await mobile.goto(pathToFileURL('slides/index.html').href)
+  await mobile.tap('a[href="kata.html"]')
+  await mobile.waitForFunction(() => window.Reveal?.isReady())
+  const at = (h,v) => mobile.waitForFunction(([h,v]) => {
+    const pos = Reveal.getIndices()
+    return pos.h === h && pos.v === v
+  }, [h,v], {timeout:5000})
+  const move = async (direction,h,v) => {
+    await mobile.tap('[data-move="'+direction+'"]')
+    await at(h,v)
+  }
+  const checkBar = () => mobile.evaluate(() => [...document.querySelectorAll('#touch-nav button')].every(b => {
+    const r = b.getBoundingClientRect()
+    return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && r.width >= 44 && r.height >= 44
+  }))
+  assert(await checkBar())
+  await move('right',1,0)
+  await mobile.tap('nav a[href="#/6"]')
+  await at(6,0)
+  for (let v=1; v<=6; v++) {
+    await move('down',6,v)
+    assert(await mobile.evaluate(() => Reveal.getCurrentSlide().scrollHeight <= 1080), 'Portrait detail ' + v)
+  }
+  await move('up',6,5)
+  await move('right',7,0)
+  await mobile.tap('#toc')
+  await at(1,0)
+  await mobile.setViewportSize({width:568,height:320})
+  await mobile.waitForFunction(() => Reveal.getConfig().width === 1100)
+  assert(await checkBar())
+  await mobile.tap('nav a[href="#/8"]')
+  await at(8,0)
+  await move('down',8,1)
+  await mobile.locator('.diagram.present svg').first().waitFor({state:'visible'})
+  await mobile.close()
+  console.log('Mobile kata navigation and scenario checks passed')
 }
 
 chromium.launch({channel:'chrome'}).then(async browser => {
