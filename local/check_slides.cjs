@@ -96,6 +96,7 @@ async function check(browser) {
     console.log(name, 'navigation and visuals OK')
   }
   const mobile = await browser.newPage({viewport:{width:320,height:568},isMobile:true,hasTouch:true})
+  mobile.on('pageerror', err => console.error(err))
   await mobile.goto(pathToFileURL('slides/index.html').href)
   await mobile.tap('a[href="kata.html"]')
   await mobile.waitForFunction(() => window.Reveal?.isReady())
@@ -105,6 +106,7 @@ async function check(browser) {
   }, [h,v], {timeout:5000})
   const move = async (direction,h,v) => {
     await mobile.tap('[data-move="'+direction+'"]')
+    console.log('Touch',direction,h,v, await mobile.evaluate(() => JSON.stringify(Reveal.getIndices())))
     await at(h,v)
   }
   const checkBar = () => mobile.evaluate(() => [...document.querySelectorAll('#touch-nav button')].every(b => {

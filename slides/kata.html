@@ -153,8 +153,23 @@ Reveal.initialize({hash:true,slideNumber:'h.v',transition:'fade',minScale:0.1,to
   plugins:window.RevealMermaid ? [RevealMermaid] : [],
   mermaid:{theme:'default',c4:{c4ShapeMargin:80,width:200,diagramMarginX:15,diagramMarginY:25}}
 }).then(() => {
-  for (const button of moves) button.onclick = () => Reveal[button.dataset.move]()
-  document.getElementById('toc').onclick = () => Reveal.slide(1,0)
+  function bind(button, action) {
+    button.addEventListener('click', action)
+    button.addEventListener('touchend', event => {
+      event.preventDefault()
+      if (!button.disabled) action()
+    }, {passive:false})
+  }
+  for (const button of moves) bind(button, () => {
+    const {h,v} = Reveal.getIndices()
+    switch (button.dataset.move) {
+      case 'left': return Reveal.slide(h-1,0)
+      case 'right': return Reveal.slide(h+1,0)
+      case 'up': return Reveal.slide(h,v-1)
+      case 'down': return Reveal.slide(h,v+1)
+    }
+  })
+  bind(document.getElementById('toc'), () => Reveal.slide(1,0))
   Reveal.on('slidechanged', updateNavigation)
   portrait.addEventListener('change', () => Reveal.configure(size()))
   updateNavigation()
