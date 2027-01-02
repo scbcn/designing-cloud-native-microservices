@@ -20,7 +20,7 @@ flowchart TD
   K --> L[Table cleared]
   classDef fact fill:#ffd19b,color:#222
   classDef request fill:#bce1ff,color:#222
-  classDef rule fill:#e0cafc,color:#222
+  classDef rule fill:#ffea91,color:#222
   class B,C,D,H,I,J,L fact
   class A,G,K request
   class E,F rule
