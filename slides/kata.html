@@ -170,6 +170,17 @@ Reveal.initialize({hash:true,slideNumber:'h.v',transition:matchMedia('(pointer:c
     }
   })
   bind(document.getElementById('toc'), () => Reveal.slide(1,0))
+  for (const link of document.querySelectorAll('.slides a[href^="#/"]')) {
+    let point
+    link.addEventListener('touchstart', e => { point = e.touches[0] }, {passive:true})
+    link.addEventListener('touchend', e => {
+      const end = e.changedTouches[0]
+      if (!point || Math.hypot(end.clientX-point.clientX,end.clientY-point.clientY)>12) return
+      e.preventDefault()
+      const [chapter,detail=0] = link.getAttribute('href').substring(2).split('/').map(Number)
+      Reveal.slide(chapter,detail)
+    }, {capture:true, passive:false})
+  }
   Reveal.on('slidechanged', updateNavigation)
   portrait.addEventListener('change', () => Reveal.configure(size()))
   updateNavigation()

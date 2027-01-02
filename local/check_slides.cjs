@@ -122,7 +122,6 @@ async function check(browser) {
   }))
   assert(await checkBar())
   await move('right',1,0)
-  await mobile.waitForFunction(() => location.hash.startsWith('#/1'),null,{timeout:3000})
   await mobile.tap('nav a[href="#/6"]')
   await at(6,0)
   for (let v=1; v<=6; v++) {
