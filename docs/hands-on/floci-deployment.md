@@ -1,8 +1,8 @@
 # Deploy locally with Floci
 
-Floci simulates AWS services. Terraform describes the resources to create. Allow 35 minutes after preparation. [Build prerequisites](local-development.md) · [Architecture kata](../architecture-kata/README.md)
+This optional lab is for independent study or presenter preparation. Participants spend the live session designing on paper. Floci simulates AWS services. Terraform describes the resources to create. Allow 35 minutes after preparation. [Build prerequisites](local-development.md) · [Architecture kata](../architecture-kata/README.md)
 
-Use one disposable Linux Docker host per team with the Compose plugin and port 4566 free. The emulator has access to the Docker socket. Use only a trusted checkout. No AWS credentials are needed. Before class, install the local build tools, Terraform 1.14.3 and curl. From the repository root, prepare the dependencies and package.
+Use one disposable Linux Docker host for the person running the lab with the Compose plugin and port 4566 free. The emulator has access to the Docker socket. Use only a trusted checkout. No AWS credentials are needed. Before running the lab, install the local build tools, Terraform 1.14.3 and curl. From the repository root, prepare the dependencies and package.
 
 ```bash
 python3 -m venv $HOME/.cafe-venv
@@ -13,7 +13,7 @@ docker pull public.ecr.aws/lambda/java:25
 ./package.sh
 ```
 
-[Open the deployment chapter](https://softwarecrafters.barcelona/designing-cloud-native-microservices/kata.html#/7). Keep the virtual environment active. Start Floci and wait for UP. Retry the health check if Docker is still starting.
+[Open the presenter showcase](https://softwarecrafters.barcelona/designing-cloud-native-microservices/kata.html#/7). Keep the virtual environment active. Start Floci and wait for UP. Retry the health check if Docker is still starting.
 
 ```bash
 docker compose -f local/compose.yaml up -d

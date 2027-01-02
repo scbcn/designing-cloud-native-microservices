@@ -38,9 +38,12 @@ Container_Boundary(fn, "Counter Lambda") {
 Component(api, "Counter", "HTTP adapter")
 Component(orders, "Orders", "Spring service")
 Component(store, "DynamoStore", "Persistence")
+Component(ticket, "Ticket", "Delivery rules")
 }
 Rel(api, orders, "Calls")
 Rel(orders, store, "Saves")
+Rel(orders, ticket, "Checks readiness")
+UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
 ```
 
 [Counter](../../sources/coffeeshop/kata/src/main/java/bcn/Counter.java) maps HTTP inputs to [Orders](../../sources/coffeeshop/kata/src/main/java/bcn/Orders.java). Orders asks [Ticket](../../sources/coffeeshop/kata/src/main/java/bcn/Ticket.java) to decide whether delivery is allowed. [DynamoStore](../../sources/coffeeshop/kata/src/main/java/bcn/DynamoStore.java) protects updates against competing writes. Read [the state changes](domain-model.md).

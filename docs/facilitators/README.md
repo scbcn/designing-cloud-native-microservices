@@ -6,4 +6,4 @@ Set out a paper roll, thick pens and orange, blue and yellow notes for each grou
 
 Before the timed session, optionally try the [morning warm-up](../eventstorming/warm-up.md). Keep the worked example hidden. Give teams [a challenge card](challenge-cards.md) as an alternative during the optional five minutes. Ask who can settle each disagreement. During the gallery walk, allow seven minutes to visit a neighbouring board and eight to discuss the consequences of two rules and ask permission before photographing boards.
 
-For the kata, rehearse [Floci](../hands-on/floci-deployment.md) on a disposable machine per group beforehand. If setup fails, trace the [HTTP example](../hands-on/api-examples.md) on paper and predict each response. Reserve the last ten minutes for the [C4 comparison](../architecture/c4-model.md). End both sessions with one decision and one open question.
+For the kata, give each team paper and pens. Keep the implementation hidden until teams have presented. Only the presenter needs a prepared machine. Follow the [demo and fallback](kata-demo.md). End both sessions with one decision and one open question.

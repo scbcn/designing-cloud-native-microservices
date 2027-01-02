@@ -2,9 +2,9 @@
 
 **15 minutes** Put the counter staff, barista and waiter around the page. Draw a box per responsibility. Add arrows labelled with requests or facts. Identify where the ticket survives a restart. Mark anything that happens later with a dashed arrow and include a key.
 
-**10 minutes** Swap diagrams or cover your labels and reconstruct the flow aloud. Interrupt it after the first save. Which arrow can safely be repeated? What happens if preparation never starts? Amend the drawing in a second colour.
+**10 minutes** Swap diagrams or cover your labels and reconstruct the flow aloud. Interrupt it after the first save. Which arrow can safely be repeated? What happens if preparation never starts? Trace an early refusal and the final handoff. Amend the drawing in a second colour and share one decision and its cost.
 
-**35 minutes** [Run the local lab](../hands-on/floci-deployment.md) or play the system on paper. Make a row for each of these actions and fill in ticket ID, portions, finished cups, stage and response.
+**After sharing your sketch** Predict the results on paper before the presenter shows the implementation. Working alone, compare against the worked example. Make a row for each of these actions and fill in ticket ID, portions, finished cups, stage and response.
 
 1. Quote two, then submit ticket A twice.
 2. Start preparation. Mark cup 1 twice. Ask to deliver.

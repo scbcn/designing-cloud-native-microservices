@@ -11,7 +11,7 @@ A customer orders two Americanos for table 7. The first is ready. Can the waiter
 | [Introduction to EventStorming](docs/eventstorming/README.md) | A timeline showing who acts, what happens and which rules matter | [EventStorming](https://softwarecrafters.barcelona/designing-cloud-native-microservices/events.html) |
 | [Architecture kata](docs/architecture-kata/README.md) | A design you can test against a lost response and a late drink | [Kata](https://softwarecrafters.barcelona/designing-cloud-native-microservices/kata.html) |
 
-Working alone? Start with [the first five minutes](docs/getting-started.md). Both guides include hints, worked examples and self-checks. You can model either case on paper. The kata includes a local deployment with Floci. Neither workshop requires an AWS account.
+Working alone? Start with [the first five minutes](docs/getting-started.md). Both guides include hints, worked examples and self-checks. Bring paper and pens to either session. In the kata, teams present their designs before the facilitator demonstrates one possible implementation. Participants need no laptop or setup. Neither workshop requires an AWS account.
 
 ## Run the café
 
@@ -27,7 +27,7 @@ Open [the counter](http://127.0.0.1:8080/) or run `python3 exercise.py` in anoth
 
 ## Floci workshop
 
-Follow the [35-minute deployment lab](docs/hands-on/floci-deployment.md) on a prepared Docker host. See [the architecture](docs/architecture/README.md) to trace a ticket through the code.
+For self-study or presenter preparation, follow the [35-minute deployment lab](docs/hands-on/floci-deployment.md) on a prepared Docker host. See [the architecture](docs/architecture/README.md) to trace a ticket through the code.
 
 ## One order on AWS
 
