@@ -70,6 +70,20 @@ async function check(browser) {
       await page.waitForFunction(() => Reveal.getCurrentSlide().textContent.includes('20:25 · Finish at 20:30'))
     }
     if (name === 'kata') {
+      await page.click('nav a[href="#/1/1"]')
+      await page.waitForFunction(() => Reveal.getCurrentSlide().textContent.includes('What is an architecture kata?'))
+      for (let h=2; h<=7; h++) {
+        await page.keyboard.press('ArrowRight')
+        await page.waitForFunction(h => Reveal.getIndices().h === h, h)
+      }
+      assert.match(await page.locator('section.present:not(.stack)').innerText(), /Predict before we look/)
+      for (let v=1; v<=5; v++) {
+        await page.keyboard.press('ArrowDown')
+        await page.waitForFunction(v => Reveal.getIndices().v === v, v)
+        assert(await page.evaluate(() => Reveal.getCurrentSlide().scrollHeight <= 700), 'Showcase slide ' + v)
+        if (v === 2) await page.locator('.map img').waitFor({state:'visible'})
+        if (v === 4) assert.equal(await page.locator('.trace tbody tr').count(), 4)
+      }
       for (let i=0; i<3; i++) {
         const slide = page.locator('section.diagram').nth(i)
         await slide.evaluate(el => {
