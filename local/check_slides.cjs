@@ -115,6 +115,21 @@ async function check(browser) {
     return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && r.width >= 44 && r.height >= 44
   }))
   assert(await checkBar())
+  const touch = await mobile.context().newCDPSession(mobile)
+  async function swipe(x,y,dx,dy) {
+    for (let i=0; i<=5; i++) {
+      await touch.send('Input.dispatchTouchEvent', {
+        type: i ? 'touchMove' : 'touchStart',
+        touchPoints: [{x:x+dx*i/5, y:y+dy*i/5}]
+      })
+    }
+    await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+  }
+  await swipe(260,240,-200,0)
+  await at(1,0)
+  await swipe(160,400,0,-230)
+  await at(1,1)
+  await move('left',0,0)
   await move('right',1,0)
   await mobile.tap('nav a[href="#/6"]')
   await at(6,0)
