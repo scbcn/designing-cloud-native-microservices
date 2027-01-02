@@ -42,17 +42,32 @@ async function check(browser) {
     }
     if (name === 'events') {
       await page.click('nav a[href="#/2"]')
-      for (const title of ['What is EventStorming?', 'Who created it?', 'Why put the story on a wall?', 'Who will tell the story?', 'Two Americanos for table 7']) {
-        await page.waitForFunction(title => Reveal.getCurrentSlide().querySelector('h2')?.textContent === title, title)
-        if (title !== 'Two Americanos for table 7') await page.keyboard.press('ArrowDown')
+      const chapters = [
+        ['What does “ready” mean?', 'What is EventStorming?', 'Who created it?', 'How will we work?'],
+        ['Set up one wall per team', 'Two Americanos for table 7', 'Where does the story end?'],
+        ['What counts as an event?', 'Write silently on your own', 'Build one timeline per team', 'Can someone else tell the story?'],
+        ['Who asked for it?', 'Trace requests back to people', 'When should someone act?', 'Can you change the outcome?'],
+        ['Only one cup is ready', 'What must we check together?', 'Who gets to say “ready”?']
+      ]
+      for (const [h, titles] of chapters.entries()) {
+        for (const [v, title] of titles.entries()) {
+          if (v || h) await page.keyboard.press(v ? 'ArrowDown' : 'ArrowRight')
+          await page.waitForFunction(title => Reveal.getCurrentSlide().querySelector('h2')?.textContent === title, title)
+          assert(await page.evaluate(() => Reveal.getCurrentSlide().scrollHeight <= 700), title)
+        }
       }
-      await page.evaluate(() => Reveal.slide(5, 3))
+      await page.keyboard.press('ArrowDown')
       await page.locator('#legend.present img').waitFor({state:'visible'})
       for (let n = 1; n <= 2; n++) {
         await page.keyboard.press('Space')
         await page.waitForFunction(n => document.querySelectorAll('#legend .fragment.visible').length === n, n)
       }
       assert(await page.locator('#legend').evaluate(el => el.scrollHeight <= 700))
+      await page.keyboard.press('ArrowRight')
+      await page.waitForFunction(() => Reveal.getIndices().h === 7)
+      await page.keyboard.press('ArrowDown')
+      await page.keyboard.press('ArrowDown')
+      await page.waitForFunction(() => Reveal.getCurrentSlide().textContent.includes('20:25 · Finish at 20:30'))
     }
     if (name === 'kata') {
       for (let i=0; i<3; i++) {
