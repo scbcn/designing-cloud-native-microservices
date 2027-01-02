@@ -149,7 +149,7 @@ function updateNavigation(){
   const routes = Reveal.availableRoutes()
   for (const button of moves) button.disabled = !routes[button.dataset.move]
 }
-Reveal.initialize({hash:true,slideNumber:'h.v',transition:'fade',minScale:0.1,touch:true,...size(),
+Reveal.initialize({hash:true,slideNumber:'h.v',transition:matchMedia('(pointer:coarse)').matches ? 'none' : 'fade',minScale:0.1,touch:true,...size(),
   plugins:window.RevealMermaid ? [RevealMermaid] : [],
   mermaid:{theme:'default',c4:{c4ShapeMargin:80,width:200,diagramMarginX:15,diagramMarginY:25}}
 }).then(() => {
@@ -170,6 +170,14 @@ Reveal.initialize({hash:true,slideNumber:'h.v',transition:'fade',minScale:0.1,to
     }
   })
   bind(document.getElementById('toc'), () => Reveal.slide(1,0))
+  for (const link of document.querySelectorAll('.slides a[href^="#/"]')) {
+    link.addEventListener('touchend', event => {
+      if (event.defaultPrevented) return
+      event.preventDefault()
+      const [h,v=0] = link.hash.slice(2).split('/').map(Number)
+      Reveal.slide(h,v)
+    }, {passive:false})
+  }
   Reveal.on('slidechanged', updateNavigation)
   portrait.addEventListener('change', () => Reveal.configure(size()))
   updateNavigation()

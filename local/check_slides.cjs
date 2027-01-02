@@ -97,9 +97,13 @@ async function check(browser) {
   }
   const mobile = await browser.newPage({viewport:{width:320,height:568},isMobile:true,hasTouch:true})
   mobile.on('pageerror', err => console.error(err))
+  mobile.on('console', msg => { if(msg.text().startsWith('Input:')) console.log(msg.text()) })
   await mobile.goto(pathToFileURL('slides/index.html').href)
   await mobile.tap('a[href="kata.html"]')
   await mobile.waitForFunction(() => window.Reveal?.isReady())
+  await mobile.evaluate(() => {
+    for (const type of ['touchstart','touchend','click']) document.addEventListener(type, ev => console.log('Input:', type, ev.target.outerHTML.slice(0,100), location.hash),true)
+  })
   const at = (h,v) => mobile.waitForFunction(([h,v]) => {
     const pos = Reveal.getIndices()
     return pos.h === h && pos.v === v
