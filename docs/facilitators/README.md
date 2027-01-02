@@ -2,7 +2,7 @@
 
 The EventStorming meetup runs at Runroom, Barcelona on 13 January 2027, 18:30–20:30 CET. The kata has its own introduction. Use the [two agendas](suggested-agenda.md) and [slide controls](../getting-started.md).
 
-Set out a paper roll, thick pens and orange, blue and lilac notes for each group of 4–6. Label notes by type as well as colour. Read the [same visit](../business-requirements.md) to every group. Rotate storyteller, writer and reviewer. Start with silent writing so everyone contributes.
+Set out a paper roll, thick pens and orange, blue and yellow notes for each group of 4–6. Label notes by type as well as colour. Read the [same visit](../business-requirements.md) to every group. Rotate storyteller, writer and reviewer. Start with silent writing so everyone contributes.
 
 For EventStorming, try the [morning warm-up](../eventstorming/warm-up.md). Keep the worked example hidden. Give teams [a challenge card](challenge-cards.md) once they have a timeline. Ask who can settle each disagreement. During the gallery walk, compare the consequences of two rules and ask permission before photographing boards.
 
