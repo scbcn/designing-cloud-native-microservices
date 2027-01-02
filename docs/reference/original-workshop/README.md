@@ -8,7 +8,7 @@ These are source materials for comparison. The CDK, EKS, runtime versions, web d
 | [Café scenario](original/docs/02-coffee-shop-scenario/README.md) and [role mapping](original/docs/03-roles-commands-events-mapping/README.md) | Find the person who can refuse delivery |
 | [Modelling and development](original/docs/04-modeling-and-development/README.md) | Turn the refusal into a test |
 | [CDK lab](original/docs/05-deploy-applications-by-cdk/README.md) and [EKS diagrams](original/docs) | Compare deployment units with today's Lambda handlers |
-| [English brief](original/docs/Coffeeshop-requirements-en.md) and [Chinese brief](original/docs/Coffeeshop-requirements.md) | Find the table, pricing and payment assumptions that changed |
+| [English brief](original/docs/Coffeeshop-requirements-en.md) and [alternate brief](original/docs/Coffeeshop-requirements.md) | Find the table, pricing and payment assumptions that changed |
 | [Java examples and test fixtures](original/sources/coffeeshop) | Compare the old order example with the current €5.00 scenario |
 | [Website source](original/website) and [photo credits](original/website/assets/images/ATTRIBUTION.md) | Compare simulated menu data with the live local counter |
 
