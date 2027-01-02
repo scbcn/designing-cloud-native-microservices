@@ -56,7 +56,7 @@
 <section><small>01:05 · 10 min</small><h2>Swap sketches</h2><p>Ask another team to follow your arrows. Can they tell why the waiter waited? Where does your drawing support a quality target?</p><div>Each team shares one decision, its cost and one assumption that could change it.</div></section>
 </section>
 <section>
-<section><small>01:15 · 5 min · Infrastructure deployment</small><h2>Run a café on your laptop</h2><p>Floci emulates AWS services in Docker. Terraform reads the infrastructure files and creates a local copy for your team.</p><div>Use one prepared machine per team. Open the <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series#floci-workshop">setup guide</a> and work from the repository root. No AWS account required.</div></section>
+<section><small>01:15 · 5 min · Infrastructure deployment</small><h2>Run a café on your laptop</h2><p>Floci emulates AWS services in Docker. Terraform reads the infrastructure files and creates a local copy for your team.</p><div>Use one prepared machine per team. Open the <a href="https://github.com/scbcn/designing-cloud-native-microservices/blob/36c29af50e7ef97e25069a6a7fc1f27463b7dd3e/docs/hands-on/floci-deployment.md">setup guide</a> and work from the repository root. No AWS account required.</div></section>
 <section><small>01:20 · 5 min · Start Floci</small><h2>Is the emulator ready?</h2><p>Docker starts the emulator. The health check should report UP.</p><pre class="terminal">docker compose -f local/compose.yaml up -d
 curl -fsS http://127.0.0.1:4566/_floci/health</pre></section>
 <section><small>01:25 · 5 min · Inspect the plan</small><h2>What will Terraform create?</h2><p>Use the local wrapper for every command. Find the counter Lambda, DynamoDB table and EventBridge Pipe in the plan.</p><pre class="terminal">local/floci.sh init
@@ -70,7 +70,7 @@ terraform -chdir=local/.stack state list
 docker compose -f local/compose.yaml down -v</pre></section>
 </section>
 <section>
-<section><small>01:50 · 10 min · C4</small><h2>Three views of one order</h2><p>C4 is a way to draw software at different scales. Start with the people who use it, then show what runs, then look inside the application.</p><div>Compare your sketch with the <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series">repository</a>. Which component in your sketch decides when an order is ready?</div></section>
+<section><small>01:50 · 10 min · C4</small><h2>Three views of one order</h2><p>C4 is a way to draw software at different scales. Start with the people who use it, then show what runs, then look inside the application.</p><div>Compare your sketch with the <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/36c29af50e7ef97e25069a6a7fc1f27463b7dd3e">repository</a>. Which component in your sketch decides when an order is ready?</div></section>
 <section class="diagram"><small>C4 · 1 of 3</small><h2>Context · Who uses it?</h2><div class="mermaid"><pre>C4Context
 Person(team, "Workshop team", "Plays the café roles")
 System(cafe, "Café service", "Tracks stock and orders")
@@ -93,7 +93,7 @@ Component(store, "DynamoStore", "Persistence")
 }
 Rel(api, orders, "Calls")
 Rel(orders, store, "Saves")</pre></div><p>Orders asks the ticket to check each numbered cup. Only a complete ticket can move to DELIVERED. A conditional write protects against concurrent updates.</p></section>
-<section><small>Finish at 02:00</small><h2>Where does your design go further?</h2><p>Point to the last step the code supports. Which requirement would you tackle next, and why?</p><div><a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series/terraform">Terraform</a> · <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/workshop-series/sources/coffeeshop">Java modules</a> · <a href="index.html">Workshop menu</a></div></section>
+<section><small>Finish at 02:00</small><h2>Where does your design go further?</h2><p>Point to the last step the code supports. Which requirement would you tackle next, and why?</p><div><a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/36c29af50e7ef97e25069a6a7fc1f27463b7dd3e/terraform">Terraform</a> · <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/36c29af50e7ef97e25069a6a7fc1f27463b7dd3e/sources/coffeeshop">Java modules</a> · <a href="https://github.com/scbcn/designing-cloud-native-microservices/blob/36c29af50e7ef97e25069a6a7fc1f27463b7dd3e/docs/architecture-kata/README.md">Solo guide</a> · <a href="index.html">Workshop menu</a></div></section>
 </section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
