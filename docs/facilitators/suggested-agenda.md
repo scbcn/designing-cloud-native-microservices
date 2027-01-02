@@ -10,14 +10,13 @@ Provide a paper roll, markers, orange, blue and yellow notes for each team of 4�
 
 | Minutes | Activity |
 | --- | --- |
-| 0–6 | Welcome and community introduction |
-| 6–11 | Explain EventStorming, its origins and why “ready” can mean two things |
-| 11–20 | Form teams, read the story, agree on scope |
-| 20–50 | Write past-tense events silently, then order them |
-| 50–80 | Add commands, actors and rules |
-| 80–95 | Test partial delivery. Advanced teams can add aggregates and bounded contexts |
-| 95–115 | Compare boards and challenge assumptions |
-| 115–120 | Save one decision and one question |
+| 0–6 | Welcome, community and agenda |
+| 6–15 | Discover why people disagree about “ready”, how EventStorming works and where it came from |
+| 15–25 | Form teams and agree on the scope of the [café visit](../business-requirements.md) |
+| 25–55 | [Explore](../eventstorming/exercise.md) individually for 15 minutes, then build one timeline per team for 15 minutes |
+| 55–85 | Explain requests and actors, then policies, in two 15-minute passes. Use the [note guide](../eventstorming/concepts.md) as needed |
+| 85–100 | Test one-cup delivery for 10 minutes. Spend five minutes on another test or [optional boundaries](../eventstorming/advanced-concepts.md) |
+| 100–120 | Compare boards for 15 minutes, then record a decision and a question in five minutes |
 
 No laptop or AWS account required. Avoid showing the code before teams compare their models.
 
