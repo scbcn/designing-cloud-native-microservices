@@ -13,5 +13,8 @@ b{color:#075e54}
 .cards{display:flex;gap:25px;margin:45px 0}
 .cards span{flex:1;background:#ffb164;padding:24px;font:30px/1.2 system-ui;box-shadow:0 6px 0 #0001;transform:rotate(-2deg)}
 .cards .command{background:#96d6f1;transform:rotate(2deg)}
-.cards .rule{background:#d9baf7}
+.cards .rule{background:#ffea91}
 code{font-size:.83em}
+
+.reveal .legend-image{display:block;width:100%;height:370px;object-fit:cover;object-position:center 59%}
+.reveal .legend-notes{font-size:25px;line-height:1.35;margin-top:16px}

@@ -46,6 +46,13 @@ async function check(browser) {
         await page.waitForFunction(title => Reveal.getCurrentSlide().querySelector('h2')?.textContent === title, title)
         if (title !== 'Two Americanos for table 7') await page.keyboard.press('ArrowDown')
       }
+      await page.evaluate(() => Reveal.slide(5, 3))
+      await page.locator('#legend.present img').waitFor({state:'visible'})
+      for (let n = 1; n <= 2; n++) {
+        await page.keyboard.press('Space')
+        await page.waitForFunction(n => document.querySelectorAll('#legend .fragment.visible').length === n, n)
+      }
+      assert(await page.locator('#legend').evaluate(el => el.scrollHeight <= 700))
     }
     if (name === 'kata') {
       for (let i=0; i<3; i++) {

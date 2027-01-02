@@ -39,16 +39,23 @@
 </section>
 <section>
 <section><small>19:20 · 15 min · Add decisions</small><h2>Who asked for it?</h2><p>A <b>command</b> is a request to do something. The <b>actor</b> is the person or system making the request. A request can be refused.</p><div><div class="cards"><span class="command"><b>Customer</b><br>Place order</span><span>Order placed</span></div>Add a blue note for each request. Name who made it.</div></section>
-<section><small>19:35 · 15 min · Add rules</small><h2>What triggers the next step?</h2><p>A <b>policy</b> is a rule for deciding what to do when something happens. Use lilac for the rule.</p><div><div class="cards"><span>Guests left</span><span class="rule">If cups remain</span><span class="command">Clear table</span></div>Read it aloud. “When guests leave, if cups remain, ask the waiter to clear the table.”</div></section>
+<section><small>19:35 · 15 min · Add rules</small><h2>What triggers the next step?</h2><p>A <b>policy</b> is a rule for deciding what to do when something happens. Use yellow for the rule.</p><div><div class="cards"><span>Guests left</span><span class="rule">If cups remain</span><span class="command">Clear table</span></div>Read it aloud. “When guests leave, if cups remain, ask the waiter to clear the table.”</div></section>
 </section>
 <section>
 <section><small>19:50 · 10 min · Test your story</small><h2>Only one cup is ready</h2><p>The customer ordered two Americanos. One is on the counter. Can the waiter take it to table 7?</p><div>Choose a rule. Show what happens next on your board. Now try the opposite rule. What changes for the customer and the waiter?</div></section>
 <section><small>20:00 · 5 min · Optional vocabulary</small><h2>What does “ready” mean?</h2><p>At the coffee machine, “ready” might mean one drink is brewed. At the counter, it might mean the whole order can leave.</p><div>A <b>bounded context</b> is an area where people share the same definitions and rules. Mark where “ready” changes meaning on your board.</div></section>
 <section><small>Same 5 minutes · Optional vocabulary</small><h2>Can the order leave?</h2><p>Suppose all drinks must go together. The waiter checks one ticket. It lists two drinks and only one is ticked off. The order has to wait.</p><div>An <b>aggregate</b> is a group of things treated as one unit to enforce a rule. Here the order and its drinks form that unit. Circle what you need to check together.</div></section>
+<section id="legend"><small>Same 5 minutes · Optional visual reference</small>
+<img class="legend-image" src="event-storming-legends.png" alt="EventStorming elements. Orange event, blue command, gear for aggregate, yellow policy, green read model, oval external system and pink user interface.">
+<div class="legend-notes">
+<div><b>On your board</b> · Blue requests an action. Orange records a fact. Yellow explains when to act. The gear groups the ticket and cups that enforce the rule.</div>
+<div class="fragment"><b>What can the waiter see?</b> A read model summarises the facts, such as “1 of 2 ready”. The user interface (UI) shows that count and offers a delivery button.</div>
+<div class="fragment"><b>What lies outside?</b> An external system belongs to someone else. If we added card payments, the bank would be one example.</div>
+</div></section>
 </section>
 <section>
 <section><small>20:05 · 20 min · Gallery walk</small><h2>Compare two models</h2><p>Spend ten minutes visiting another board and ten reporting back. Find one event they split, one rule you assumed and one decision you would now change.</p><div>What evidence from a real café could resolve the disagreement?</div></section>
-<section><small>20:25 · 5 min · Finish at 20:30</small><h2>Save a decision for next time</h2><p>Capture the board with permission. Record one rule, who can change it and an unanswered question. Bring them to the architecture session.</p><div><a href="https://github.com/scbcn/designing-cloud-native-microservices/blob/76493c859c1da4a2cbca5f5226eda4f06ee4ee4e/docs/eventstorming/README.md">Solo guide</a> · <a href="index.html">Workshop menu</a></div></section>
+<section><small>20:25 · 5 min · Finish at 20:30</small><h2>Save a decision for next time</h2><p>Capture the board with permission. Record one rule, who can change it and an unanswered question. Bring them to the architecture session.</p><div><a href="https://github.com/scbcn/designing-cloud-native-microservices/blob/91844a0bb9bda4a6585effab815e27c9cf0c766f/docs/eventstorming/README.md">Solo guide</a> · <a href="index.html">Workshop menu</a></div></section>
 </section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
