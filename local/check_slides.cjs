@@ -101,7 +101,10 @@ async function check(browser) {
   await mobile.goto(pathToFileURL('slides/index.html').href)
   await mobile.tap('a[href="kata.html"]')
   await mobile.waitForFunction(() => window.Reveal?.isReady())
+  await mobile.waitForSelector('#touch-nav[data-ready="true"]')
   await mobile.evaluate(() => {
+    Reveal.on('slidechanged', e => console.log('Input: slide',e.indexh,e.indexv,location.hash))
+    window.addEventListener('hashchange',()=>console.log('Input: hash',location.hash))
     for (const type of ['touchstart','touchend','click']) document.addEventListener(type, ev => console.log('Input:', type, ev.target.outerHTML.slice(0,100), location.hash),true)
   })
   const at = (h,v) => mobile.waitForFunction(([h,v]) => {
@@ -119,6 +122,7 @@ async function check(browser) {
   }))
   assert(await checkBar())
   await move('right',1,0)
+  await mobile.waitForFunction(() => location.hash.startsWith('#/1'),null,{timeout:3000})
   await mobile.tap('nav a[href="#/6"]')
   await at(6,0)
   for (let v=1; v<=6; v++) {
