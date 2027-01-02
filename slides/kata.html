@@ -155,6 +155,14 @@ Reveal.initialize({hash:true,slideNumber:'h.v',transition:matchMedia('(pointer:c
 }).then(() => {
   function bind(button, action) {
     button.addEventListener('click', action)
+    let start
+    button.addEventListener('touchstart', e => { start = e.touches[0] }, {passive:true})
+    button.addEventListener('touchend', e => {
+      const end = e.changedTouches[0]
+      e.preventDefault()
+      if (start && !button.disabled && Math.hypot(end.clientX-start.clientX,end.clientY-start.clientY)<12) action()
+      start = null
+    }, {passive:false})
   }
   for (const button of moves) bind(button, () => {
     const {h,v} = Reveal.getIndices()

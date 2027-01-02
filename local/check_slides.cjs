@@ -108,7 +108,10 @@ async function check(browser) {
   }, [h,v], {timeout:5000})
   const move = async (direction,h,v) => {
     await mobile.tap('[data-move="'+direction+'"]')
-    await at(h,v)
+    await at(h,v).catch(async error => {
+      console.error('Navigation failed',direction,await mobile.evaluate(() => JSON.stringify(Reveal.getIndices())))
+      throw error
+    })
   }
   const checkBar = () => mobile.evaluate(() => [...document.querySelectorAll('#touch-nav button')].every(b => {
     const r = b.getBoundingClientRect()
