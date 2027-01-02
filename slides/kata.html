@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Café architecture kata</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+<link rel="stylesheet" href="style.css">
+<style>
+.reveal .slides section.stack,.reveal .slides section.community{padding:0}
+.community img{display:block;width:100%;height:auto}
+.reveal h1{font-size:2.6em}
+.reveal nav a{display:block;padding:7px 0;border-top:1px solid #c9c4b8;font-size:30px;text-decoration:none;color:#075e54}
+.reveal nav a:hover,.reveal nav a:focus{text-decoration:underline}
+.reveal nav strong{display:inline-block;width:110px;color:#96401b;font-variant-numeric:tabular-nums}
+.hint{font-size:24px;color:#075e54}
+.reveal nav a{font-size:27px;padding:4px 0}
+.reveal .mermaid{height:390px;display:grid;place-items:center}
+.reveal .mermaid svg{width:100%!important;height:100%!important;max-width:100%!important;max-height:390px}
+.reveal .mermaid pre{font:18px monospace;white-space:pre-wrap}
+.diagram h2{font-size:1.35em}
+.diagram p{font-size:27px}
+.reveal .terminal{background:#183c34;color:#fff8e9;font:26px/1.65 monospace;padding:22px;border-radius:12px;white-space:pre-wrap}
+</style>
+<div class="reveal"><div class="slides">
+<section>
+<section><small>Software Crafters Barcelona</small><h1>Architecture kata</h1><p>Two Americanos for table 7</p><p class="hint">↓ Meet the community &nbsp; · &nbsp; → Agenda &nbsp; · &nbsp; Space Follow every slide</p></section>
+<section class="community" data-background-color="#fff"><img src="community/3.png" alt="Software Crafters Barcelona"></section>
+<section class="community" data-background-color="#fff"><img src="community/4.png" alt="Code of Conduct. Be excellent to each other. softwarecrafters.barcelona/coc.html"></section>
+<section class="community" data-background-color="#fff"><img src="community/5.png" alt="A volunteer community for developers of all experience levels. Founded in 2013, with over 3,000 members."></section>
+<section class="community" data-background-color="#fff"><img src="community/6.png" alt="Annual event, open spaces, coding dojos, architecture katas, talks, workshops and fishbowls."></section>
+<section class="community" data-background-color="#fff"><img src="community/9.png" alt="Follow Software Crafters Barcelona on Meetup, X, Bluesky, LinkedIn and YouTube."></section>
+<section class="community" data-background-color="#fff"><img src="community/10.png" alt="Prefer not to be photographed? Let us know!"></section>
+</section>
+<section id="agenda"><small>Two hours · Elapsed time</small><h2>Today’s agenda</h2><nav aria-label="Agenda"><a href="#/0/1"><strong>00:00</strong>Welcome to Software Crafters Barcelona</a>
+<a href="#/2"><strong>00:08</strong>Meet the café team and choose your scope</a>
+<a href="#/3"><strong>00:15</strong>Identify functional requirements</a>
+<a href="#/4"><strong>00:27</strong>Identify non-functional requirements</a>
+<a href="#/5"><strong>00:39</strong>Find key components</a>
+<a href="#/6"><strong>00:50</strong>Draw and compare architecture diagrams</a>
+<a href="#/7"><strong>01:15</strong>Deploy with Floci, test a ticket and clean up</a>
+<a href="#/8"><strong>01:50</strong>Read the repository through three C4 diagrams</a></nav></section>
+<section>
+<section><small>00:08 · 7 min</small><h2>Two Americanos for table 7</h2><p>A customer orders two drinks at the counter. The barista makes the first while the second is still brewing. The waiter needs to know when to deliver them.</p><div>For this exercise, the café promises to deliver both together. How will staff know which drinks belong to the same order?</div></section>
+<section><small>The challenge</small><h2>Help staff keep that promise</h2><p>Design the journey from quoting the price to handing over both cups. One Americano costs €2.50. The counter accepts one to ten per order.</p><div>Form teams of 4–6. Choose a sketcher and a storyteller. Keep payment out of scope. You need only this story, paper and markers.</div></section>
+</section>
+<section>
+<section><small>00:15 · 12 min</small><h2>What must the system do?</h2><p>A <b>functional requirement</b> describes an action the system must perform or a result someone must receive.</p><div>Write three examples as “When someone does …, the system must …”. Include one request that should be refused.</div></section>
+<section><small>Compare after writing</small><h2>Can you test each statement?</h2><p>When staff ask for two Americanos, show €5.00. When they ask for zero, reject the request.</p><div>When the first cup is ready, keep the order waiting. What should the waiter see after the second cup is ready?</div></section>
+</section>
+<section>
+<section><small>00:27 · 12 min</small><h2>How well must it work?</h2><p>A <b>non-functional requirement</b> sets a quality target or constraint on a behaviour. Speed and reliability are examples.</p><div>“Show the price” describes the function. “Show it within two seconds for 95 of 100 requests” adds a measurable speed target.</div></section>
+<section><small>Practice assumptions · Choose your own targets</small><h2>Would it survive lunch?</h2><p>Imagine 60 orders per minute and a 30-second connection loss. How long can the counter wait? How many confirmed tickets can staff afford to lose?</p><div>Choose two quality targets. For each, write the conditions, a pass mark and how you would check it. These are exercise assumptions.</div></section>
+</section>
+<section>
+<section><small>00:39 · 11 min</small><h2>Which parts do the work?</h2><p>A <b>component</b> is a part of the software with a clear job. Start by grouping behaviours that use the same information.</p><div>Who calculates a price? Who knows how many drinks were ordered? Who decides the waiter can leave? Give each job a home.</div></section>
+<section><small>Team check</small><h2>Give every box a job</h2><p>For each component, name its responsibility, the information it needs and the result it gives back.</p><div>If two boxes have the same job, discuss merging them. A box can be part of a single program.</div></section>
+</section>
+<section>
+<section><small>00:50 · 15 min</small><h2>Draw one architecture diagram</h2><p>Place the counter staff, barista and waiter around the edge. Draw a boundary around your software. Put your components inside.</p><div>Connect them with arrows labelled with actions or information. Trace table 7 from the price request to the second cup.</div></section>
+<section><small>01:05 · 10 min</small><h2>Swap sketches</h2><p>Ask another team to follow your arrows. Can they tell why the waiter waited? Where does your drawing support a quality target?</p><div>Each team shares one decision, its cost and one assumption that could change it.</div></section>
+</section>
+<section>
+<section><small>01:15 · 5 min · Infrastructure deployment</small><h2>Run a café on your laptop</h2><p>Floci emulates AWS services in Docker. Terraform reads the infrastructure files and creates a local copy for your team.</p><div>Use one prepared machine per team. Open the <a href="https://github.com/scbcn/designing-cloud-native-microservices/blob/36c29af50e7ef97e25069a6a7fc1f27463b7dd3e/docs/hands-on/floci-deployment.md">setup guide</a> and work from the repository root. No AWS account required.</div></section>
+<section><small>01:20 · 5 min · Start Floci</small><h2>Is the emulator ready?</h2><p>Docker starts the emulator. The health check should report UP.</p><pre class="terminal">docker compose -f local/compose.yaml up -d
+curl -fsS http://127.0.0.1:4566/_floci/health</pre></section>
+<section><small>01:25 · 5 min · Inspect the plan</small><h2>What will Terraform create?</h2><p>Use the local wrapper for every command. Find the counter Lambda, DynamoDB table and EventBridge Pipe in the plan.</p><pre class="terminal">local/floci.sh init
+local/floci.sh validate
+local/floci.sh plan</pre></section>
+<section><small>01:30 · 5 min · Deploy</small><h2>Build the local infrastructure</h2><p>Review the plan again before typing yes. Stop if Terraform proposes unexpected changes.</p><pre class="terminal">local/floci.sh apply
+local/floci.sh output</pre></section>
+<section><small>01:35 · 5 min · Trace a ticket</small><h2>Can the waiter leave yet?</h2><p>The test calls the counter Lambda twice with one ticket ID. It checks stock, waits for preparation and tries delivery after each cup.</p><pre class="terminal">python3 local/lambda_test.py &amp;&amp; echo 'Delivered'</pre></section>
+<section><small>01:40 · 10 min · Clean up</small><h2>Leave the counter clear</h2><p>Even if the test failed, review and confirm the local destroy plan. Check the state list is empty before stopping Docker.</p><pre class="terminal">local/floci.sh destroy
+terraform -chdir=local/.stack state list
+docker compose -f local/compose.yaml down -v</pre></section>
+</section>
+<section>
+<section><small>01:50 · 10 min · C4</small><h2>Three views of one order</h2><p>C4 is a way to draw software at different scales. Start with the people who use it, then show what runs, then look inside the application.</p><div>Compare your sketch with the <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/36c29af50e7ef97e25069a6a7fc1f27463b7dd3e">repository</a>. Which component in your sketch decides when an order is ready?</div></section>
+<section class="diagram"><small>C4 · 1 of 3</small><h2>Context · Who uses it?</h2><div class="mermaid"><pre>C4Context
+Person(team, "Workshop team", "Plays the café roles")
+System(cafe, "Café service", "Tracks stock and orders")
+Rel(team, cafe, "Runs a ticket")</pre></div><p>The local test plays all three roles and invokes the counter Lambda directly. The AWS client also uses Parameter Store and API Gateway.</p></section>
+<section class="diagram"><small>C4 · 2 of 3</small><h2>Containers · How does work start?</h2><div class="mermaid"><pre>C4Container
+Container(api, "Counter", "Lambda", "API Gateway entry")
+ContainerDb(db, "Tickets and stock", "DynamoDB")
+Container(events, "OrderCreated", "EventBridge", "Pipe and bus")
+Container(prep, "Preparation", "Lambda")
+Rel(api, db, "Reserves")
+Rel(db, events, "Streams")
+Rel(events, prep, "Starts")
+Rel(prep, db, "Updates")
+UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")</pre></div><p>The counter saves the ticket and reserves stock together. A stream publishes the new order. Preparation marks it PREPARING. The standalone quote function runs separately.</p></section>
+<section class="diagram"><small>C4 · 3 of 3</small><h2>Components · Can the waiter leave?</h2><div class="mermaid"><pre>C4Component
+Container_Boundary(fn, "Counter Lambda") {
+Component(api, "Counter", "HTTP adapter")
+Component(orders, "Orders", "Spring service")
+Component(store, "DynamoStore", "Persistence")
+}
+Rel(api, orders, "Calls")
+Rel(orders, store, "Saves")</pre></div><p>Orders asks the ticket to check each numbered cup. Only a complete ticket can move to DELIVERED. A conditional write protects against concurrent updates.</p></section>
+<section><small>Finish at 02:00</small><h2>Where does your design go further?</h2><p>Point to the last step the code supports. Which requirement would you tackle next, and why?</p><div><a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/36c29af50e7ef97e25069a6a7fc1f27463b7dd3e/terraform">Terraform</a> · <a href="https://github.com/scbcn/designing-cloud-native-microservices/tree/36c29af50e7ef97e25069a6a7fc1f27463b7dd3e/sources/coffeeshop">Java modules</a> · <a href="https://github.com/scbcn/designing-cloud-native-microservices/blob/36c29af50e7ef97e25069a6a7fc1f27463b7dd3e/docs/architecture-kata/README.md">Solo guide</a> · <a href="index.html">Workshop menu</a></div></section>
+</section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js-mermaid-plugin@11.12.3/plugin/mermaid/mermaid.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:'h.v',transition:'fade',width:1100,height:700,
+  plugins:window.RevealMermaid ? [RevealMermaid] : [],
+  mermaid:{theme:'default',c4:{c4ShapeMargin:80,width:200,diagramMarginX:15,diagramMarginY:25}}
+})
+</script></html>

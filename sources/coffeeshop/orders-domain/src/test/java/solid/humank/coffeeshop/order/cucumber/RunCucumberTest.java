@@ -1,8 +1,10 @@
 package solid.humank.coffeeshop.order.cucumber;
 
 
-import io.cucumber.junit.platform.engine.Cucumber;
+import org.junit.platform.suite.api.*;
 
-@Cucumber
+@Suite
+@IncludeEngines("cucumber")
+@SelectClasspathResource("solid/humank/coffeeshop/order/cucumber")
 public class RunCucumberTest {
 }

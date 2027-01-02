@@ -32,14 +32,14 @@ public class OrderAmericanoSteps implements En {
 
             List<OrderItem> items = new ArrayList<>();
             items.add(new OrderItem(productId, qty, price));
-            cmd = new CreateOrder(new OrderId(1, OffsetDateTime.now()), "0", OrderStatus.INITIAL, items);
+            cmd = new CreateOrder(new OrderId(1, OffsetDateTime.now()), "7", OrderStatus.INITIAL, items);
 
         });
 
         When("the order is confirmed", () -> createdOrder = Order.create(cmd));
 
-        Then("the total fee should be {int}l", (Integer int1) -> {
-            assertEquals(createdOrder.totalFee().longValue(), int1.longValue());
+        Then("the total fee should be {bigdecimal}", (BigDecimal expected) -> {
+            assertEquals(0, expected.compareTo(createdOrder.totalFee()));
         });
     }
 }

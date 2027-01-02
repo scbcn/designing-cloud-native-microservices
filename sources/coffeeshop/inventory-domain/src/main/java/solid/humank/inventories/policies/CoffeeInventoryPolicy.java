@@ -1,10 +1,10 @@
 package solid.humank.inventories.policies;
 
-import solid.humank.inventories.models.Coffee;
+public final class CoffeeInventoryPolicy {
+    private CoffeeInventoryPolicy() {}
 
-public class CoffeeInventoryPolicy {
-
-    public static void verify(Coffee request) {
-
+    public static int reserve(int available, int quantity) {
+        if (quantity < 1 || quantity > available) throw new IllegalStateException("Insufficient stock");
+        return available - quantity;
     }
 }

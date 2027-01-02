@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Introduction to EventStorming</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+<link rel="stylesheet" href="style.css">
+<style>
+.reveal .slides section.stack,.reveal .slides section.community{padding:0}
+.community img{display:block;width:100%;height:auto}
+.reveal h1{font-size:2.6em}
+.reveal nav a{display:block;padding:7px 0;border-top:1px solid #c9c4b8;font-size:30px;text-decoration:none;color:#075e54}
+.reveal nav a:hover,.reveal nav a:focus{text-decoration:underline}
+.reveal nav strong{display:inline-block;width:110px;color:#96401b;font-variant-numeric:tabular-nums}
+.hint{font-size:24px;color:#075e54}
+</style>
+<div class="reveal"><div class="slides">
+<section>
+<section><small>Software Crafters Barcelona · Runroom · 13 Jan 2027</small><h1>EventStorming<br>in practice</h1><p>Two Americanos for table 7</p><p class="hint">↓ Meet the community &nbsp; · &nbsp; → Agenda &nbsp; · &nbsp; Space Follow every slide</p></section>
+<section class="community" data-background-color="#fff"><img src="community/3.png" alt="Software Crafters Barcelona"></section>
+<section class="community" data-background-color="#fff"><img src="community/4.png" alt="Code of Conduct. Be excellent to each other. softwarecrafters.barcelona/coc.html"></section>
+<section class="community" data-background-color="#fff"><img src="community/5.png" alt="A volunteer community for developers of all experience levels. Founded in 2013, with over 3,000 members."></section>
+<section class="community" data-background-color="#fff"><img src="community/6.png" alt="Annual event, open spaces, coding dojos, architecture katas, talks, workshops and fishbowls."></section>
+<section class="community" data-background-color="#fff"><img src="community/9.png" alt="Follow Software Crafters Barcelona on Meetup, X, Bluesky, LinkedIn and YouTube."></section>
+<section class="community" data-background-color="#fff"><img src="community/10.png" alt="Prefer not to be photographed? Let us know!"></section>
+</section>
+<section id="agenda"><small>Runroom · 18:30–20:30</small><h2>Tonight’s agenda</h2><nav aria-label="Agenda"><a href="#/0/1"><strong>18:30</strong> Meet Software Crafters Barcelona</a>
+<a href="#/2"><strong>18:36</strong> Discover EventStorming and meet the café team</a>
+<a href="#/3"><strong>18:50</strong> Collect events and build a timeline</a>
+<a href="#/4"><strong>19:20</strong> Add commands, actors and rules</a>
+<a href="#/5"><strong>19:50</strong> Test the one-cup scenario and explore optional terms</a>
+<a href="#/6"><strong>20:05</strong> Compare boards and share decisions</a></nav><p class="hint">← → Chapters &nbsp; · &nbsp; ↑ ↓ Within a chapter &nbsp; · &nbsp; Space Next slide</p></section>
+<section>
+<section><small>18:36 · 2 min</small><h2>What is EventStorming?</h2><p>We explore how work happens by telling a story together. Each person writes one thing that happened on each sticky note. We call that fact an <b>event</b>.</p><div class="cards"><span>Order placed</span><span>First cup brewed</span><span>Drinks served</span></div><p>Put the notes in time order. What might be missing?</p></section>
+<section><small>18:38 · 1 min</small><h2>Who created it?</h2><p><b>Alberto Brandolini</b> introduced EventStorming in <b>2013</b>. He wanted people who know the business and people who build software to explore complex processes together, quickly.</p><div><a href="https://ziobrando.blogspot.com/2013/11/introducing-event-storming.html">Original post</a> · <a href="https://www.eventstorming.com/">EventStorming</a> · <a href="https://www.eventstorming.com/book/">The book</a></div></section>
+<section><small>18:39 · 2 min</small><h2>Why put the story on a wall?</h2><p>The barista calls out “Ready!” One cup is on the counter. The waiter expects two.</p><div class="cards"><span>First cup brewed</span><span>Whole order ready</span></div><p>Separate notes reveal two meanings of “ready”. Which one should send the waiter to the table?</p></section>
+<section><small>18:41 · 4 min · Form teams</small><h2>Who will tell the story?</h2><p>Make room for everyone to reach the wall and move the notes.</p><div>Form teams of 4–6. Take paper, thick pens and sticky notes. Choose a storyteller.</div></section>
+<section><small>18:45 · 5 min · Same story for everyone</small><h2>Two Americanos for table 7</h2><p>A customer orders two Americanos and sits down. A barista prepares them. A waiter delivers both. A friend arrives later. They chat, leave and the waiter clears the table.</p><div>Where does the story start and end? Mark assumptions about payment with a question mark.</div></section>
+</section>
+<section>
+<section><small>18:50 · 15 min · Work silently</small><h2>Collect facts</h2><p>An <b>event</b> is a fact about something important that already happened. Write it in the past tense, like “Customer arrived”.</p><div>Everyone writes one event per orange note. Keep duplicates until you hear why each person wrote them.</div></section>
+<section><small>19:05 · 15 min · Build a timeline</small><h2>Tell the story aloud</h2><p>Start at the left. Take turns placing events. Stack events that happen at the same time and circle disagreements. Add missing steps when the story jumps.</p><div>Ask who knows each fact first. Does the barista know the same things as the waiter?</div></section>
+</section>
+<section>
+<section><small>19:20 · 15 min · Add decisions</small><h2>Who asked for it?</h2><p>A <b>command</b> is a request to do something. The <b>actor</b> is the person or system making the request. A request can be refused.</p><div><div class="cards"><span class="command"><b>Customer</b><br>Place order</span><span>Order placed</span></div>Add a blue note for each request. Name who made it.</div></section>
+<section><small>19:35 · 15 min · Add rules</small><h2>What triggers the next step?</h2><p>A <b>policy</b> is a rule for deciding what to do when something happens. Use lilac for the rule.</p><div><div class="cards"><span>Guests left</span><span class="rule">If cups remain</span><span class="command">Clear table</span></div>Read it aloud. “When guests leave, if cups remain, ask the waiter to clear the table.”</div></section>
+</section>
+<section>
+<section><small>19:50 · 10 min · Test your story</small><h2>Only one cup is ready</h2><p>The customer ordered two Americanos. One is on the counter. Can the waiter take it to table 7?</p><div>Choose a rule. Show what happens next on your board. Now try the opposite rule. What changes for the customer and the waiter?</div></section>
+<section><small>20:00 · 5 min · Optional vocabulary</small><h2>What does “ready” mean?</h2><p>At the coffee machine, “ready” might mean one drink is brewed. At the counter, it might mean the whole order can leave.</p><div>A <b>bounded context</b> is an area where people share the same definitions and rules. Mark where “ready” changes meaning on your board.</div></section>
+<section><small>Same 5 minutes · Optional vocabulary</small><h2>Can the order leave?</h2><p>Suppose all drinks must go together. The waiter checks one ticket. It lists two drinks and only one is ticked off. The order has to wait.</p><div>An <b>aggregate</b> is a group of things treated as one unit to enforce a rule. Here the order and its drinks form that unit. Circle what you need to check together.</div></section>
+</section>
+<section>
+<section><small>20:05 · 20 min · Gallery walk</small><h2>Compare two models</h2><p>Spend ten minutes visiting another board and ten reporting back. Find one event they split, one rule you assumed and one decision you would now change.</p><div>What evidence from a real café could resolve the disagreement?</div></section>
+<section><small>20:25 · 5 min · Finish at 20:30</small><h2>Save a decision for next time</h2><p>Capture the board with permission. Record one rule, who can change it and an unanswered question. Bring them to the architecture session.</p><div><a href="https://github.com/scbcn/designing-cloud-native-microservices/blob/76493c859c1da4a2cbca5f5226eda4f06ee4ee4e/docs/eventstorming/README.md">Solo guide</a> · <a href="index.html">Workshop menu</a></div></section>
+</section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script>Reveal.initialize({hash:true,slideNumber:'h.v',navigationMode:'default',controlsTutorial:true,transition:'fade',width:1100,height:700})</script></html>
